@@ -21,7 +21,7 @@ PolicyEngine US models a child care subsidy program in each of the 50 states and
 | Capped by small bills | 6 | 0.0 | 0.4 | 1,823.6 | 1,087.0 | 733.5 |
 | All | 51 | 1,786.3 | 9,261.3 | 78,634.2 | 20,622.8 | 18,562.7 |
 
-Seventeen programs pay from the file, $1.79 billion in all, and every dollar goes to a unit that reports a bill. Twenty-eight pay nothing until a child has hours or days of care, and $7.03 billion once children have the full-time schedule. Six pay $524 in all on the dataset as shipped and less than $1 million with the schedule. The units they pay report average bills of $26 to $997 a year, state by state, and the $1 million bill lifts those six to $1.82 billion.
+Seventeen programs pay from the file, $1.79 billion in all, and every dollar goes to a unit that reports a bill. Twenty-eight pay nothing until a child has hours or days of care, and $7.03 billion once children have the full-time schedule. Six pay $524 in all on the dataset as shipped and less than $1 million with the schedule. With the schedule, the units they pay report average bills of $222 to $11,953 a year, state by state, and the $1 million bill lifts those six to $1.82 billion.
 
 [`results/state_mechanisms.md`](results/state_mechanisms.md) gives every state's figures. [`results/scenarios/`](results/scenarios/) also holds runs that give the schedule to every child under 13, and then the $1 million bill to every unit with one.
 
@@ -47,7 +47,7 @@ Our estimate exceeds ACF's direct services in Connecticut by 86%, in Colorado by
 | Colorado | 270.7 | 167.7 | 31,425 | 11,600 |
 | Vermont | 45.9 | 31.1 | 5,124 | 2,200 |
 
-In 12 of the 17 programs that pay from the file, Connecticut's and Colorado's among them, the model pays every unit that is eligible in January and reports a bill. We estimate an average of $5,022 a unit in Connecticut, while ACF's figures come to $20,550 of direct services per family served.
+In 12 of the 17 programs that pay from the file, Connecticut's and Colorado's among them, the ratio of paid units to units eligible in January with a bill rounds to 100%. We estimate an average of $5,022 a unit in Connecticut, while ACF's figures come to $20,550 of direct services per family served.
 
 Colorado's Department of Early Childhood requires a family's adult caretakers to take part in an eligible activity, such as work or school, before the state pays for child care ([8 CCR 1403-1](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31)). The model's Colorado formula has no such test. [PolicyEngine/policyengine-us#10690](https://github.com/PolicyEngine/policyengine-us/pull/10690) adds it, and we estimate that Colorado's subsidies then fall from $270.7 million to $0.5 million. Eight of the 19 paid records lose their payment, and they carry 29,426 of the 31,425 units.
 
@@ -73,7 +73,7 @@ In the Colorado and North Carolina runs, families who lose the subsidy pay more 
 
 ### Take-up
 
-We estimate 347,519 paid units in 2026 across the 17 programs that pay from the file, while those states served an average of 228,300 families a month in fiscal year 2024.
+We estimate 347,520 paid units in 2026 across the 17 programs that pay from the file, while those states served an average of 228,300 families a month in fiscal year 2024.
 
 ### What the reported spending measures
 
