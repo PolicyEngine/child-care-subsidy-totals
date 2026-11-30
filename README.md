@@ -12,6 +12,7 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 | `results/fixes/` | Runs of the Colorado, North Carolina and New Hampshire pull requests and of the `main` commit they branch from |
 | `results/bill_split_by_age.json` | Where the dataset's child care spending lands by child age |
 | `results/vermont/` | Two-child Vermont cases before and after PolicyEngine/policyengine-us#10694 |
+| `results/nebraska/` | Synthetic Nebraska bill fallback case |
 | `data/acf/` | The three ACF tables the comparison reads |
 | `scripts/` | The scripts that produce every file above |
 | `sources.md` | Each source's address, retrieval date and SHA-256 hash, and the model commits and dataset revision |
@@ -23,8 +24,7 @@ Each scenario run loads the default dataset, Populace US 2024, from Hugging Face
 ```bash
 git clone https://github.com/PolicyEngine/policyengine-us ../policyengine-us
 git -C ../policyengine-us checkout e53b426082cd8953b30d8ede8b944f2d5f7246be
-uv venv ../policyengine-us/.venv
-uv pip install --python ../policyengine-us/.venv/bin/python -e ../policyengine-us openpyxl
+uv sync --project ../policyengine-us --python 3.12 --locked --no-dev
 ```
 
 Run the five scenarios and classify the states:
@@ -47,6 +47,27 @@ IMPACT=1 PYTHONPATH=../policyengine-us ../policyengine-us/.venv/bin/python scrip
 ../policyengine-us/.venv/bin/python -I scripts/compare_impact.py results/fixes/base-040fe5686c results/fixes/co-6e93ee2a21 CO
 ```
 
-At commit `378827969c5146731eb7f60e75e9e8f293e33460`, from PolicyEngine/policyengine-us#10678, `scripts/bill_split_by_age.py results/bill_split_by_age.json` writes the split by age, and `scripts/vt_multi_child_cases.py` prints the Vermont cases. Run both with the same `PYTHONPATH`.
+At commit `378827969c5146731eb7f60e75e9e8f293e33460`, from PolicyEngine/policyengine-us#10678, `scripts/bill_split_by_age.py results/bill_split_by_age.json` writes the split by age. Point `PYTHONPATH` at that checkout.
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
+
+### Household cases
+
+The Nebraska and Vermont scripts build synthetic households and need no dataset. Run the Nebraska case with the scenario commit and locked environment from the setup above.
+
+```bash
+PYTHONPATH=../policyengine-us ../policyengine-us/.venv/bin/python scripts/ne_fallback_case.py
+```
+
+Fetch and run each Vermont commit separately.
+
+```bash
+for commit in \
+  378827969c5146731eb7f60e75e9e8f293e33460 \
+  de507aa74c0989a1c894591170b20bb821ad0de5; do
+  git -C ../policyengine-us fetch --depth 1 origin "$commit"
+  git -C ../policyengine-us checkout --detach FETCH_HEAD
+  uv sync --project ../policyengine-us --python 3.12 --locked --no-dev
+  PYTHONPATH=../policyengine-us ../policyengine-us/.venv/bin/python scripts/vt_multi_child_cases.py
+done
+```
