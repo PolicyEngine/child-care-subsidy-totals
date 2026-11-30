@@ -36,6 +36,10 @@ done
 ../policyengine-us/.venv/bin/python -I scripts/classify_states.py results/scenarios data/acf results/state_mechanisms.csv results/state_mechanisms.md
 ```
 
+To regenerate the classification from the checked-in JSON and CSV files, run the last command with `python` in place of `../policyengine-us/.venv/bin/python`. The classifier uses only the Python standard library.
+
+With pytest installed, run `python -m pytest -q` from the repository root. The tests use the checked-in inputs and synthetic scenarios and require no dataset downloads.
+
 For a pull request's impact, fetch its head with `git -C ../policyengine-us fetch origin pull/<number>/head`, and run the base commit and the head with `IMPACT=1`, which also writes record-level `.npz` files beside the JSON:
 
 ```bash
