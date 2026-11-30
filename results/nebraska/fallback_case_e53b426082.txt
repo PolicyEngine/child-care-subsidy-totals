@@ -1,0 +1,2 @@
+policyengine_us at e53b426082cd8953b30d8ede8b944f2d5f7246be
+Nebraska fallback case (2026-01): state pays 1819.00 a month

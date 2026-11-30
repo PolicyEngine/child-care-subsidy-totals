@@ -40,7 +40,7 @@ The pull requests in `REPORT.md` cite the state law behind each change.
 ## Model and data
 
 - **PolicyEngine US** (https://github.com/PolicyEngine/policyengine-us), at these commits:
-  - `e53b426082cd8953b30d8ede8b944f2d5f7246be`: `main`, for the five scenario runs in `results/scenarios/`
+  - `e53b426082cd8953b30d8ede8b944f2d5f7246be`: `main`, for the five scenario runs in `results/scenarios/` and `results/nebraska/fallback_case_e53b426082.txt`
   - `040fe5686c956dfce960f7c55fa263687a5bf669`: `main`, the base of the fix runs in `results/fixes/`
   - `6e93ee2a214b108c4a01cdee3a195410b566b343`: PolicyEngine/policyengine-us#10690, Colorado
   - `9cd97f594a9c92b27fe6e62202323212042c93ac`: PolicyEngine/policyengine-us#10691, North Carolina
