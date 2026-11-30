@@ -70,8 +70,29 @@ Each pull request cites the law it follows. For each formula change, an Axiom is
 | [policyengine-us#10698](https://github.com/PolicyEngine/policyengine-us/pull/10698) | Nebraska pays only for children within its age limit who use an approved provider | Nebraska's fall from $498 to $250 | [rulespec-us#2072](https://github.com/TheAxiomFoundation/rulespec-us/issues/2072) |
 | [policyengine-us#10678](https://github.com/PolicyEngine/policyengine-us/pull/10678) | Tests Vermont's family balance against the department's sample invoices | No formula change | |
 | [policyengine-us#10694](https://github.com/PolicyEngine/policyengine-us/pull/10694) | Vermont pays nothing for a child with no care hours once a sibling has them | The dataset records no care hours, so the formula still reads the bill as attendance | [rulespec-us#1984](https://github.com/TheAxiomFoundation/rulespec-us/issues/1984) |
+| [policyengine-us#10720] | Net bills by child | $4.0M less counted | [#1984] |
 
 In the runs of policyengine-us#10690 and policyengine-us#10691, families who lose the subsidy pay more of their bills. We estimate that they receive $18.2 million more in SNAP in Colorado and $37.4 million more in North Carolina, and national SPM poverty rates don't change in either run.
+
+For fixed schedules at licensed or registered providers, Vermont assigns the
+family share to the youngest child's certificate first. The model lacks
+provider identifiers and nets payments against each child's bill over the year.
+It can overstate what families owe when siblings share a provider that applies
+both payments to one bill. See Vermont's certificate policy and August 2026
+tuition memo in [Law and guidance](sources.md#law-and-guidance).
+
+In the 2026 run at model commit `9eb16e23e1`, Vermont still pays $45.9 million.
+Household benefits count $25.8 million of that, down from $29.8 million, and
+families owe $4.0 million more. Larger child and dependent care credits lower
+federal income tax by $1.3 million and Vermont income tax by $0.6 million. SNAP
+rises by $68,000. Household net income falls by $2.0 million while SPM net
+income rises by $2.0 million, both in Vermont and nationally. The saved SPM
+poverty rates are unchanged. A later revision of policyengine-us#10720 changes
+how it allocates the bill in families with no recorded care hours. The
+estimates here are for the pinned run.
+
+[policyengine-us#10720]: https://github.com/PolicyEngine/policyengine-us/pull/10720
+[#1984]: https://github.com/TheAxiomFoundation/rulespec-us/issues/1984
 
 ## Open questions
 
