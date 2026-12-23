@@ -1,6 +1,6 @@
-Runs at commit `194a498b97`, year 2026, dataset `hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909`.
+Runs at commit `72aca2c86c`, year 2026, dataset `hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909`.
 
-National totals ($M): base 1,643.6, ft-billed 9,367.2, ft-all 10,313.2, rate-billed 76,600.5, rate-all 361,640.8.
+National totals ($M): base 1,643.6, ft-billed 9,367.2, ft-all 10,313.2, rate-billed 46,984.0, rate-all 198,450.3.
 
 ### Pays from the file (16)
 
@@ -8,7 +8,7 @@ National totals ($M): base 1,643.6, ft-billed 9,367.2, ft-all 10,313.2, rate-bil
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | CT | 405.74 | 860.08 | 1,388.75 | 217.83 | 195.96 | 1.863 | 21 | 14,032 | 17,196 |
 | WA | 256.99 | 256.99 | 1,405.97 | 542.87 | 543.33 | 0.473 | 16 | 10,894 | 55,235 |
-| CO | 203.69 | 203.69 | 30,336.83 | 167.68 | 231.06 | 1.215 | 6 | 13,527 | 965,386 |
+| CO | 203.69 | 203.69 | 720.26 | 167.68 | 231.06 | 1.215 | 6 | 13,527 | 22,920 |
 | MI | 181.02 | 181.02 | 1,542.07 | 755.94 | 593.03 | 0.239 | 16 | 4,751 | 35,734 |
 | MD | 144.63 | 142.30 | 664.37 | 293.19 | 262.65 | 0.493 | 14 | 6,886 | 30,692 |
 | NC | 127.73 | 127.73 | 711.56 | 944.12 | 544.87 | 0.135 | 4 | 9,070 | 13,245 |

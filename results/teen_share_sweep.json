@@ -1,6 +1,6 @@
 {
  "year": 2026,
- "commit": "194a498b97d6d30d8ccb310c89b8ba77f52d205b",
+ "commit": "72aca2c86c4cbddc47d2546367c07059777b67b8",
  "rows": [
   {
    "state": "AK",
@@ -70,11 +70,11 @@
   {
    "state": "CO",
    "variable": "co_child_care_subsidies",
-   "full_time_without_teen_charge": 35808.0,
-   "full_time_with_teen_charge": 35808.0,
+   "full_time_without_teen_charge": 11310.4,
+   "full_time_with_teen_charge": 11310.4,
    "full_time_difference": 0.0,
-   "no_schedule_without_teen_charge": 35808.0,
-   "no_schedule_with_teen_charge": 35808.0,
+   "no_schedule_without_teen_charge": 11310.4,
+   "no_schedule_with_teen_charge": 11310.4,
    "no_schedule_difference": 0.0,
    "low_charge_without_teen_charge": 2808.0,
    "low_charge_with_teen_charge": 2808.0,

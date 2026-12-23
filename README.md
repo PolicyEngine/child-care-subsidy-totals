@@ -13,7 +13,7 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 | `results/ga_priority_groups.json` | Georgia families with a bill that each eligibility test keeps |
 | `results/bill_split_by_age.json` | Where the dataset's child care spending lands by child age |
 | `results/teen_share_sweep.json` | Each program's payment with and without a 15-year-old's child care charge, in three cases |
-| `results/open_pull_requests/` | Runs of pull requests in review and, for two of them, of the `main` commits they branch from |
+| `results/open_pull_requests/` | Runs of the dataset as shipped, before and after each pull request in review |
 | `results/vermont/` | Vermont cases with two children |
 | `results/colorado/co_rates_parsed.json` | Colorado's child care reimbursement rates, parsed from the state's tables and the county rate plans |
 | `data/acf/` | The three ACF tables the comparison reads |
@@ -27,8 +27,7 @@ Each result file names the PolicyEngine US commit that produced it. Check out th
 
 ```bash
 git clone https://github.com/PolicyEngine/policyengine-us ../policyengine-us
-git -C ../policyengine-us fetch origin pull/10720/head
-git -C ../policyengine-us checkout 194a498b97d6d30d8ccb310c89b8ba77f52d205b
+git -C ../policyengine-us checkout 72aca2c86c4cbddc47d2546367c07059777b67b8
 uv sync --project ../policyengine-us --frozen
 uv pip install --python ../policyengine-us/.venv/bin/python openpyxl
 export PYTHONPATH=../policyengine-us
@@ -87,29 +86,28 @@ $python scripts/vt_multi_child_cases.py > results/vermont/two_child_cases.txt
 To compare a pull request in review, fetch it and check out each commit that `sources.md` lists for it. Then run `scripts/cc_gap.py` on the group that holds the state, which is 11 for North Carolina and 17 for Colorado:
 
 ```bash
-git -C ../policyengine-us fetch origin pull/10723/head
-git -C ../policyengine-us checkout 611c85197a8bf2187fb1de4ace674adaf1c0c51d
-$python scripts/run_group.py "$data" 17 ../10723-head scripts/cc_gap.py 2026 \
-  base ft_billed rate_billed
+git -C ../policyengine-us fetch origin pull/10691/head
+git -C ../policyengine-us checkout 1807b1d5ccf50f1827b15eec84f6ed82b0048ae7
+$python scripts/run_group.py "$data" 11 ../10691-head scripts/cc_gap.py 2026 base
+cp ../10691-head/base-g11.json results/open_pull_requests/10691-head.json
 ```
 
-In `results/open_pull_requests/`, `10723-head-base.json` holds the output `../10723-head/base-g17.json`, and the other two PolicyEngine/policyengine-us#10723 files hold the other two scenarios. We ran PolicyEngine/policyengine-us#10691 and PolicyEngine/policyengine-us#10690 only on the dataset as shipped, before the pull request (`-base`) and after it (`-head`). The PolicyEngine/policyengine-us#10690 runs cover every state.
+In `results/open_pull_requests/`, names ending in `-base` hold the run before the pull request, and names ending in `-head` hold the run after it. The PolicyEngine/policyengine-us#10690 runs cover every state.
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
 ## Check Colorado's county rates
 
-In [PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723), we cap Colorado's payment for each child at the county's rate. We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.
+PolicyEngine US caps Colorado's payment for each child at the county's rate ([PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723)). We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.
 
 - `scripts/co_rates/download_co_rates.sh` downloads the files that `data/co_rates/sources.tsv` lists, checks their hashes and writes a text copy of each. It needs `curl` and `pdftotext`.
 - `scripts/co_rates/parse_co_rates.py` reads those copies into `results/colorado/co_rates_parsed.json`. It stops with an error if a listed plan is missing. It also stops if a plan that took effect on or after October 1, 2024 lists a regular licensed rate that differs from the state's table. In every plan, it checks that the county set its regular part-time rate at 55% of the full-time rate, full-time plus part-time at 155%, and two full-time units at 200%.
 - `scripts/co_rates/gen_co_rate_params.py` writes PolicyEngine US's three rate files from the parsed rates.
 
-To check the rate files at a commit, check it out, write the files again and ask Git what changed:
+To check the rate files, check out the commit, write the files again and ask Git what changed:
 
 ```bash
-git -C ../policyengine-us fetch origin pull/10723/head
-git -C ../policyengine-us checkout 611c85197a8bf2187fb1de4ace674adaf1c0c51d
+git -C ../policyengine-us checkout 72aca2c86c4cbddc47d2546367c07059777b67b8
 scripts/co_rates/download_co_rates.sh ../co-rates &&
   $python -I scripts/co_rates/parse_co_rates.py ../co-rates results/colorado/co_rates_parsed.json &&
   $python -I scripts/co_rates/gen_co_rate_params.py results/colorado/co_rates_parsed.json ../policyengine-us &&
