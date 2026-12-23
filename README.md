@@ -91,7 +91,7 @@ $python scripts/run_group.py "$data" 17 ../10723-head scripts/cc_gap.py 2026 \
   base ft_billed rate_billed
 ```
 
-We ran PolicyEngine/policyengine-us#10691 on the dataset as shipped (scenario `base`).
+The files in `results/open_pull_requests/` take their names from the pull request and the scenario, so `../10723-head/base-g17.json` becomes `10723-head-base.json`. We ran PolicyEngine/policyengine-us#10691 and PolicyEngine/policyengine-us#10690 on the dataset as shipped (scenario `base`), each at the two commits in `sources.md`.
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
