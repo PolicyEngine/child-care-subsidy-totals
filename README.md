@@ -102,7 +102,7 @@ We ran PolicyEngine/policyengine-us#10691 on the dataset as shipped (scenario `b
 In [PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723), we cap Colorado's payment for each child at the county's rate. We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.
 
 - `scripts/co_rates/download_co_rates.sh` downloads the files that `data/co_rates/sources.tsv` lists, checks their hashes and writes a text copy of each. It needs `curl` and `pdftotext`.
-- `scripts/co_rates/parse_co_rates.py` reads those copies into `results/colorado/co_rates_parsed.json`. It stops with an error if a listed plan is missing. It also stops if a plan that took effect on or after October 1, 2024 lists a regular licensed rate that differs from the state's table. In every plan, it checks that the regular rates pay 55% of the full-time rate for part-time care, 155% for full-time plus part-time care, and 200% for two full-time units.
+- `scripts/co_rates/parse_co_rates.py` reads those copies into `results/colorado/co_rates_parsed.json`. It stops with an error if a listed plan is missing. It also stops if a plan that took effect on or after October 1, 2024 lists a regular licensed rate that differs from the state's table. In every plan, it checks that the county set its regular part-time rate at 55% of the full-time rate, full-time plus part-time at 155%, and two full-time units at 200%.
 - `scripts/co_rates/gen_co_rate_params.py` writes PolicyEngine US's three rate files from the parsed rates.
 
 To check the rate files at a commit, check it out, write the files again and ask Git what changed:
@@ -113,6 +113,7 @@ git -C ../policyengine-us checkout 611c85197a8bf2187fb1de4ace674adaf1c0c51d
 scripts/co_rates/download_co_rates.sh ../co-rates &&
   $python -I scripts/co_rates/parse_co_rates.py ../co-rates results/colorado/co_rates_parsed.json &&
   $python -I scripts/co_rates/gen_co_rate_params.py results/colorado/co_rates_parsed.json ../policyengine-us &&
+  git -C ../policyengine-us add --intent-to-add policyengine_us/parameters/gov/states/co/ccap/rates &&
   git -C ../policyengine-us diff --exit-code && echo "The rate files match"
 ```
 

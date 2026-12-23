@@ -1,4 +1,4 @@
-"""gen_co_rate_params.py writes every parsed rate, and the parser needs every plan."""
+"""gen_co_rate_params.py writes the parsed rates and no others, and the parser needs every plan."""
 
 import json
 import subprocess
