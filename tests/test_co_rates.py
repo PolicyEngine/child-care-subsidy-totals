@@ -1,17 +1,16 @@
-"""check_rates.py passes the generated files and fails any that differ."""
+"""gen_co_rate_params.py writes every parsed rate, and the parser needs every plan."""
 
 import json
-import re
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path
 
-import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PARSED = ROOT / "results/colorado/co_rates_parsed.json"
 RATES = "policyengine_us/parameters/gov/states/co/ccap/rates"
-CENTER, HOME, EXEMPT = "licensed_center.yaml", "licensed_home.yaml", "qualified_exempt.yaml"
 
 
 def run(script, *args):
@@ -19,55 +18,37 @@ def run(script, *args):
     return subprocess.run(command, capture_output=True, text=True)
 
 
-@pytest.fixture
-def rates(tmp_path):
+def flatten(node, path=()):
+    """Turn nested mappings into {(key, ..., date): amount}."""
+    if not isinstance(node, dict):
+        return {path: Decimal(str(node))}
+    return {k: v for key, value in node.items() for k, v in flatten(value, (*path, str(key))).items()}
+
+
+def test_generated_files_hold_the_parsed_rates_and_no_others(tmp_path):
+    parsed = json.loads(PARSED.read_text())
+    expected = {"licensed_center": {}, "licensed_home": {}, "qualified_exempt": {}}
+    for start, cells in parsed["state"].items():
+        for key, amount in cells.items():
+            county, provider, band, tier = key.split("|")
+            expected[f"licensed_{provider.lower()}"][(band, tier, county, start)] = Decimal(amount)
+    # An exempt rate has a later date only where one of the county's plans changed it.
+    for county, plans in parsed["exempt"].items():
+        for band in ("UNDER_5", "AGE_5_AND_OVER"):
+            previous = None
+            for start in sorted(date for date in plans if date >= "2024-10-01"):
+                amount = Decimal(plans[start][band])
+                if amount != previous:
+                    expected["qualified_exempt"][(band, county, start)] = amount
+                previous = amount
+    assert [len(rates) for rates in expected.values()] == [1536, 1152, 160]
+
     result = run("gen_co_rate_params.py", PARSED, tmp_path)
     assert result.returncode == 0, result.stderr
-    return tmp_path / RATES
-
-
-def test_generated_files_match_the_parsed_rates(rates):
-    result = run("check_rates.py", PARSED, rates)
-    assert result.returncode == 0, result.stdout + result.stderr
-    assert result.stdout.count(", 0 differences") == 3
-
-
-def edit(path, pattern, replacement):
-    text, count = re.subn(pattern, replacement, path.read_text(), count=1, flags=re.M)
-    assert count == 1
-    path.write_text(text)
-
-
-ADAMS = r"^( *)ADAMS_COUNTY_CO:\n"
-# In both state tables, some cells keep the same rate from 2024 to 2025.
-SAME_RATE = r"^ *2024-10-01: (\S+)\n(?= *2025-10-01: \1$)"
-
-
-@pytest.mark.parametrize(
-    "name, pattern, replacement",
-    [
-        pytest.param(CENTER, "2025-10-01: 76.71", "2025-10-01: 76.72", id="center-changed"),
-        pytest.param(HOME, "2025-10-01: 60.9$", "2025-10-01: 60.91", id="home-changed"),
-        pytest.param(EXEMPT, "2024-10-01: 21.16", "2024-10-01: 21.17", id="exempt-changed"),
-        pytest.param(EXEMPT, "2025-10-01: 40.24", "2025-10-01: 40.25", id="exempt-later-changed"),
-        pytest.param(CENTER, SAME_RATE, "", id="center-first-date-missing"),
-        pytest.param(HOME, SAME_RATE, "", id="home-first-date-missing"),
-        pytest.param(EXEMPT, "2024-10-01: 21.16", "2025-01-01: 21.16", id="exempt-first-date-moved"),
-        pytest.param(EXEMPT, "^( *)2024-10-01: 21.16", r"\g<0>\n\g<1>2026-12-01: 1", id="exempt-extra-date"),
-        pytest.param(CENTER, "^( *)2025-10-01: 76.71", r"\g<0>\n\g<1>2026-12-01: 1", id="center-extra-date"),
-        pytest.param(EXEMPT, ADAMS + r".*\n", "", id="exempt-county-missing"),
-        pytest.param(EXEMPT, ADAMS, r"\1OTHER_COUNTY_CO:\n\1  2024-10-01: 1\n\g<0>", id="exempt-extra-county"),
-        pytest.param(CENTER, "^( *)TIER_3:", r"\1TIER_9:", id="center-tier-renamed"),
-        pytest.param(EXEMPT, "^UNDER_5:", "AGE_9:\n  ADAMS_COUNTY_CO:\n    2024-10-01: 1\nUNDER_5:", id="exempt-extra-band"),
-    ],
-)
-def test_an_edited_file_fails(rates, name, pattern, replacement):
-    edit(rates / name, pattern, replacement)
-    result = run("check_rates.py", PARSED, rates)
-    assert result.returncode == 1, result.stdout + result.stderr
-    assert result.stderr == ""
-    for other in {CENTER, HOME, EXEMPT} - {name}:
-        assert re.search(rf"^{other}: \d+ rates expected, 0 differences$", result.stdout, re.M)
+    for name, rates in expected.items():
+        tree = yaml.safe_load((tmp_path / RATES / f"{name}.yaml").read_text())
+        del tree["description"], tree["metadata"]
+        assert flatten(tree) == rates
 
 
 def test_the_parser_stops_when_plans_are_missing(tmp_path):
