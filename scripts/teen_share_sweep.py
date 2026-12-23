@@ -12,7 +12,7 @@ both. Three cases for the 3-year-old:
 - full_time: full-time care (8 hours a day, 5 days a week, 21 days a month) and
   a $36,000 charge, which exceeds most states' maximum payment;
 - no_schedule: a $36,000 charge and no care schedule;
-- low_charge: full-time care and a $6,000 charge, which most states' maximums
+- low_charge: full-time care and a $3,000 charge, which most states' maximums
   exceed, so a program that compares its maximum with the whole bill pays toward
   the teenager's charge.
 
@@ -41,7 +41,7 @@ FULL_TIME = dict(
 CASES = {
     "full_time": (36_000, FULL_TIME),
     "no_schedule": (36_000, {}),
-    "low_charge": (6_000, FULL_TIME),
+    "low_charge": (3_000, FULL_TIME),
 }
 TEEN_CHARGES = (0, 12_000)
 

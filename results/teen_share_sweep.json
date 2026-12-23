@@ -11,9 +11,9 @@
    "no_schedule_without_teen_charge": 10233.0,
    "no_schedule_with_teen_charge": 10233.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5400.0,
+   "low_charge_without_teen_charge": 2400.0,
    "low_charge_with_teen_charge": 10233.0,
-   "low_charge_difference": 4833.0
+   "low_charge_difference": 7833.0
   },
   {
    "state": "AL",
@@ -24,8 +24,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -37,8 +37,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -50,9 +50,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5874.0,
+   "low_charge_without_teen_charge": 2874.0,
    "low_charge_with_teen_charge": 10458.0,
-   "low_charge_difference": 4584.0
+   "low_charge_difference": 7584.0
   },
   {
    "state": "CA",
@@ -63,8 +63,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -76,8 +76,8 @@
    "no_schedule_without_teen_charge": 35808.0,
    "no_schedule_with_teen_charge": 35808.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5808.0,
-   "low_charge_with_teen_charge": 5808.0,
+   "low_charge_without_teen_charge": 2808.0,
+   "low_charge_with_teen_charge": 2808.0,
    "low_charge_difference": 0.0
   },
   {
@@ -89,9 +89,9 @@
    "no_schedule_without_teen_charge": 5876.0,
    "no_schedule_with_teen_charge": 5876.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 17368.0,
-   "low_charge_difference": 11368.0
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 15000.0,
+   "low_charge_difference": 12000.0
   },
   {
    "state": "DC",
@@ -102,9 +102,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 15876.0,
-   "low_charge_difference": 9876.0
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 15000.0,
+   "low_charge_difference": 12000.0
   },
   {
    "state": "DE",
@@ -115,9 +115,9 @@
    "no_schedule_without_teen_charge": 13260.0,
    "no_schedule_with_teen_charge": 13260.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 13260.0,
-   "low_charge_difference": 7260.0
+   "low_charge_difference": 10260.0
   },
   {
    "state": "FL",
@@ -128,9 +128,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 7043.4,
-   "low_charge_difference": 1043.4
+   "low_charge_difference": 4043.4
   },
   {
    "state": "GA",
@@ -154,9 +154,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 9540.0,
-   "low_charge_difference": 3540.0
+   "low_charge_difference": 6540.0
   },
   {
    "state": "IA",
@@ -167,8 +167,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -180,9 +180,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5760.0,
+   "low_charge_without_teen_charge": 2760.0,
    "low_charge_with_teen_charge": 12828.0,
-   "low_charge_difference": 7068.0
+   "low_charge_difference": 10068.0
   },
   {
    "state": "IL",
@@ -193,8 +193,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5988.0,
-   "low_charge_with_teen_charge": 5988.0,
+   "low_charge_without_teen_charge": 2988.0,
+   "low_charge_with_teen_charge": 2988.0,
    "low_charge_difference": 0.0
   },
   {
@@ -206,9 +206,9 @@
    "no_schedule_without_teen_charge": 10210.2,
    "no_schedule_with_teen_charge": 10210.2,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 10210.2,
-   "low_charge_difference": 4210.2
+   "low_charge_difference": 7210.2
   },
   {
    "state": "KS",
@@ -219,8 +219,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -232,8 +232,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5244.0,
-   "low_charge_with_teen_charge": 5244.0,
+   "low_charge_without_teen_charge": 2244.0,
+   "low_charge_with_teen_charge": 2244.0,
    "low_charge_difference": 0.0
   },
   {
@@ -245,8 +245,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -258,9 +258,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 14812.56,
-   "low_charge_difference": 8812.56
+   "low_charge_difference": 11812.56
   },
   {
    "state": "MD",
@@ -271,8 +271,8 @@
    "no_schedule_without_teen_charge": 3496.43,
    "no_schedule_with_teen_charge": 3496.43,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5921.92,
-   "low_charge_with_teen_charge": 5921.92,
+   "low_charge_without_teen_charge": 2921.92,
+   "low_charge_with_teen_charge": 2921.92,
    "low_charge_difference": 0.0
   },
   {
@@ -284,9 +284,9 @@
    "no_schedule_without_teen_charge": 9516.0,
    "no_schedule_with_teen_charge": 9516.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 12688.0,
-   "low_charge_difference": 6688.0
+   "low_charge_difference": 9688.0
   },
   {
    "state": "MI",
@@ -297,8 +297,8 @@
    "no_schedule_without_teen_charge": 11817.0,
    "no_schedule_with_teen_charge": 11817.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -310,9 +310,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5948.0,
+   "low_charge_without_teen_charge": 2948.0,
    "low_charge_with_teen_charge": 10868.0,
-   "low_charge_difference": 4920.0
+   "low_charge_difference": 7920.0
   },
   {
    "state": "MO",
@@ -323,8 +323,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5999.0,
-   "low_charge_with_teen_charge": 5999.0,
+   "low_charge_without_teen_charge": 2999.0,
+   "low_charge_with_teen_charge": 2999.0,
    "low_charge_difference": 0.0
   },
   {
@@ -336,9 +336,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 6500.0,
-   "low_charge_difference": 500.0
+   "low_charge_difference": 3500.0
   },
   {
    "state": "MT",
@@ -349,8 +349,8 @@
    "no_schedule_without_teen_charge": 14400.0,
    "no_schedule_with_teen_charge": 14400.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5880.0,
-   "low_charge_with_teen_charge": 5880.0,
+   "low_charge_without_teen_charge": 2880.0,
+   "low_charge_with_teen_charge": 2880.0,
    "low_charge_difference": 0.0
   },
   {
@@ -362,9 +362,9 @@
    "no_schedule_without_teen_charge": 8124.0,
    "no_schedule_with_teen_charge": 8124.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 3996.0,
+   "low_charge_without_teen_charge": 996.0,
    "low_charge_with_teen_charge": 8124.0,
-   "low_charge_difference": 4128.0
+   "low_charge_difference": 7128.0
   },
   {
    "state": "ND",
@@ -375,9 +375,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 11280.0,
-   "low_charge_difference": 5280.0
+   "low_charge_difference": 8280.0
   },
   {
    "state": "NE",
@@ -388,8 +388,8 @@
    "no_schedule_without_teen_charge": 36000.0,
    "no_schedule_with_teen_charge": 36000.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -401,8 +401,8 @@
    "no_schedule_without_teen_charge": 14560.0,
    "no_schedule_with_teen_charge": 14560.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -414,9 +414,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 15190.11,
-   "low_charge_difference": 9190.11
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 15000.0,
+   "low_charge_difference": 12000.0
   },
   {
    "state": "NM",
@@ -427,9 +427,9 @@
    "no_schedule_without_teen_charge": 2205.0,
    "no_schedule_with_teen_charge": 2205.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 8820.0,
-   "low_charge_difference": 2820.0
+   "low_charge_difference": 5820.0
   },
   {
    "state": "NV",
@@ -440,8 +440,8 @@
    "no_schedule_without_teen_charge": 12351.9,
    "no_schedule_with_teen_charge": 12351.9,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -453,9 +453,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 17680.0,
-   "low_charge_difference": 11680.0
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 15000.0,
+   "low_charge_difference": 12000.0
   },
   {
    "state": "OH",
@@ -466,8 +466,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -479,9 +479,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 4334.4,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 4334.4,
-   "low_charge_difference": 0.0
+   "low_charge_difference": 1334.4
   },
   {
    "state": "OR",
@@ -492,8 +492,8 @@
    "no_schedule_without_teen_charge": 12516.0,
    "no_schedule_with_teen_charge": 12516.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -505,9 +505,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5012.0,
+   "low_charge_without_teen_charge": 2012.0,
    "low_charge_with_teen_charge": 11410.4,
-   "low_charge_difference": 6398.4
+   "low_charge_difference": 9398.4
   },
   {
    "state": "RI",
@@ -518,9 +518,9 @@
    "no_schedule_without_teen_charge": 3068.0,
    "no_schedule_with_teen_charge": 3068.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 12272.0,
-   "low_charge_difference": 6272.0
+   "low_charge_difference": 9272.0
   },
   {
    "state": "SC",
@@ -531,9 +531,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 6604.0,
-   "low_charge_difference": 604.0
+   "low_charge_difference": 3604.0
   },
   {
    "state": "SD",
@@ -544,9 +544,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 8210.4,
-   "low_charge_difference": 2210.4
+   "low_charge_difference": 5210.4
   },
   {
    "state": "TN",
@@ -557,8 +557,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5019.6,
-   "low_charge_with_teen_charge": 5019.6,
+   "low_charge_without_teen_charge": 2019.6,
+   "low_charge_with_teen_charge": 2019.6,
    "low_charge_difference": 0.0
   },
   {
@@ -570,8 +570,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5320.35,
-   "low_charge_with_teen_charge": 5320.35,
+   "low_charge_without_teen_charge": 2320.35,
+   "low_charge_with_teen_charge": 2320.35,
    "low_charge_difference": 0.0
   },
   {
@@ -583,8 +583,8 @@
    "no_schedule_without_teen_charge": 10800.0,
    "no_schedule_with_teen_charge": 10800.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -596,9 +596,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5940.0,
+   "low_charge_without_teen_charge": 2940.0,
    "low_charge_with_teen_charge": 10524.0,
-   "low_charge_difference": 4584.0
+   "low_charge_difference": 7584.0
   },
   {
    "state": "VT",
@@ -622,9 +622,9 @@
    "no_schedule_without_teen_charge": 14677.68,
    "no_schedule_with_teen_charge": 14677.68,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
    "low_charge_with_teen_charge": 14677.68,
-   "low_charge_difference": 8677.68
+   "low_charge_difference": 11677.68
   },
   {
    "state": "WI",
@@ -635,8 +635,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   },
   {
@@ -648,8 +648,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 5433.0,
-   "low_charge_with_teen_charge": 5433.0,
+   "low_charge_without_teen_charge": 2433.0,
+   "low_charge_with_teen_charge": 2433.0,
    "low_charge_difference": 0.0
   },
   {
@@ -661,8 +661,8 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 6000.0,
-   "low_charge_with_teen_charge": 6000.0,
+   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_with_teen_charge": 3000.0,
    "low_charge_difference": 0.0
   }
  ]
