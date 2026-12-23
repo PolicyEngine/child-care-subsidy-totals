@@ -35,19 +35,21 @@ Each file's SHA-256 hash identifies the copy we read. `scripts/download_sources.
   - SHA-256: `deffc72afe0f5cba1567504b231e0f5c4eeb02e5d155b526924db7197773dded`
 - **Colorado, 8 CCR 1403-1, section 3.111**, the Child Care Assistance Program's activity requirement: https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31
 
+- **Georgia Childcare and Parent Services, policy 7, "Priority Groups"**: https://caps.decal.ga.gov/assets/downloads/CAPS/07-CAPS_Policy-Priority%20Groups.pdf
+- **North Carolina, 10A NCAC 10 .0905**, the need for care: http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2010%20-%20subsidized%20child%20care/10a%20ncac%2010%20.0905.pdf
+
 The pull requests in `REPORT.md` cite the state law behind each change.
 
 ## Model and data
 
 - **PolicyEngine US** (https://github.com/PolicyEngine/policyengine-us), at these commits:
-  - `e53b426082cd8953b30d8ede8b944f2d5f7246be`: `main`, for the five scenario runs in `results/scenarios/`
-  - `040fe5686c956dfce960f7c55fa263687a5bf669`: `main`, the base of the fix runs in `results/fixes/`
-  - `6e93ee2a214b108c4a01cdee3a195410b566b343`: PolicyEngine/policyengine-us#10690, Colorado
-  - `9cd97f594a9c92b27fe6e62202323212042c93ac`: PolicyEngine/policyengine-us#10691, North Carolina
-  - `caec9d8a8078e60bff5903bd68352d7e953719fd`: PolicyEngine/policyengine-us#10679, New Hampshire
-  - `378827969c5146731eb7f60e75e9e8f293e33460`: PolicyEngine/policyengine-us#10678, Vermont, for `results/bill_split_by_age.json` and the first Vermont case file
-  - `de507aa74c0989a1c894591170b20bb821ad0de5`: PolicyEngine/policyengine-us#10694, Vermont, for the second Vermont case file
+  - `194a498b97d6d30d8ccb310c89b8ba77f52d205b`: every file in `results/` outside `results/open_pull_requests/`. It is the head of PolicyEngine/policyengine-us#10720. `main` at the merge, `9059d2ad87e4d4d110eafed88bc21f23705e9b7a`, holds the same code with a newer version number and changelog.
+  - `cc7aa5c5d3c603764fd865b98313e780ba59371f` and `1807b1d5ccf50f1827b15eec84f6ed82b0048ae7`: PolicyEngine/policyengine-us#10691, North Carolina, before and after
+  - `6665af780d7473eeb438bcc03712ee2516b01a4d` and `6348b9bb406dce3cbc62fe1509aae44456fa85ef`: PolicyEngine/policyengine-us#10723, Colorado's county rates, before and after
+- **PolicyEngine Core** 3.49.28
 - **Populace US 2024**, the default dataset at those commits: `hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909`
   - Revision: `9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f`
   - Size: 826,917,837 bytes
   - SHA-256: `6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84`
+
+We ran the model on December 23, 2026.

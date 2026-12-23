@@ -1,0 +1,16 @@
+{
+ "year": 2026,
+ "scenario": "ft_billed",
+ "commit": "194a498b97d6d30d8ccb310c89b8ba77f52d205b",
+ "dataset": "hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909",
+ "states": {
+  "NE": {
+   "eligible_units_with_bill": 11603.535025443241,
+   "unpaid_units": 11603.487104089756,
+   "unpaid_records": 7,
+   "bill_per_unpaid_unit": 1976.8545759037863,
+   "fee_per_unpaid_unit": 3536.1372340345856,
+   "unpaid_units_with_bill_within_fee": 11603.487104089756
+  }
+ }
+}

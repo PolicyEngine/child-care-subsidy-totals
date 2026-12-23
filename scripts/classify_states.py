@@ -24,7 +24,7 @@ The mechanism column uses the first matching rule.
 - "needs a care schedule": the full-time schedule for units with a reported bill
   makes the total reach at least $1 million. The program prices care from hours
   or days, which the dataset doesn't carry.
-- "capped by small bills": a schedule still leaves the total under $1 million, and
+- "bills below family fees": a schedule still leaves the total under $1 million, and
   the large bill lifts it to at least $1 million. The program pays the lesser of
   its rate and the family's bill, and the dataset's bills sit far below its rates.
 - "pays little even with a large bill": the large-bill run for units with a
@@ -115,7 +115,7 @@ for code, name in NAMES.items():
     elif total["ft-billed"] >= 1:
         mechanism = "needs a care schedule"
     elif total["rate-billed"] >= 1:
-        mechanism = "capped by small bills"
+        mechanism = "bills below family fees"
     else:
         mechanism = "pays little even with a large bill"
     large = rows["rate-billed"]
@@ -125,6 +125,7 @@ for code, name in NAMES.items():
     records.append(
         {
             "state": code,
+            "name": name,
             "mechanism": mechanism,
             "model_base_m": round(total["base"], 2),
             "model_ft_billed_m": round(total["ft-billed"], 2),
@@ -138,7 +139,9 @@ for code, name in NAMES.items():
             "acf_families": number(served[key]["families"]),
             "bill_per_paid_unit_ft_billed": round(
                 rows["ft-billed"]["bill_of_paid_units"]
-                / max(rows["ft-billed"]["units_paid"], 1)
+                / rows["ft-billed"]["units_paid"]
+                if rows["ft-billed"]["units_paid"]
+                else 0
             ),
             "per_paid_unit_large_bill": round(
                 large["subsidy"] / large["units_paid"] if large["units_paid"] else 0
@@ -151,7 +154,7 @@ with open(out_csv, "w", newline="") as handle:
     writer.writeheader()
     writer.writerows(records)
 
-order = ["pays from the file", "needs a care schedule", "capped by small bills"]
+order = ["pays from the file", "needs a care schedule", "bills below family fees"]
 national = {s: runs[s]["national"]["child_care_subsidies"] / 1e6 for s in SCENARIOS}
 with open(out_md, "w") as handle:
     handle.write(

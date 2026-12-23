@@ -1,0 +1,29 @@
+{
+ "year": 2026,
+ "commit": "194a498b97d6d30d8ccb310c89b8ba77f52d205b",
+ "dataset": "hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909",
+ "units_with_bill": 222903.3427658087,
+ "months": {
+  "2026-01": {
+   "enrolled_units": 0.0,
+   "units_meeting_other_tests": 20823.434730431763,
+   "records_meeting_other_tests": 9,
+   "units_also_in_priority_group": 0.012536125257611275,
+   "records_also_in_priority_group": 1
+  },
+  "2026-03": {
+   "enrolled_units": 0.0,
+   "units_meeting_other_tests": 27812.56581485737,
+   "records_meeting_other_tests": 11,
+   "units_also_in_priority_group": 0.019470233470201492,
+   "records_also_in_priority_group": 2
+  },
+  "2026-10": {
+   "enrolled_units": 0.0,
+   "units_meeting_other_tests": 27812.56581485737,
+   "records_meeting_other_tests": 11,
+   "units_also_in_priority_group": 0.019470233470201492,
+   "records_also_in_priority_group": 2
+  }
+ }
+}

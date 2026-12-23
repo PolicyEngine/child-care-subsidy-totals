@@ -84,9 +84,26 @@ def test_mechanism_thresholds(tmp_path, synthetic_runs):
         labels = {row["state"]: row["mechanism"] for row in csv.DictReader(handle)}
     assert labels["AL"] == "pays from the file"
     assert labels["AK"] == "needs a care schedule"
-    assert labels["AZ"] == "capped by small bills"
+    assert labels["AZ"] == "bills below family fees"
     assert labels["AR"] == "pays little even with a large bill"
     assert "### Pays little even with a large bill" in (tmp_path / OUTPUTS[1]).read_text()
+
+
+def test_average_bill_holds_for_less_than_one_weighted_unit(tmp_path, synthetic_runs):
+    path = synthetic_runs / "main-ft-billed.json"
+    run = json.loads(path.read_text())
+    run["rows"]["AZ"].update(units_paid=0.01, bill_of_paid_units=20)
+    run["rows"]["AR"].update(units_paid=0, bill_of_paid_units=0)
+    path.write_text(json.dumps(run))
+    result = run_classifier(tmp_path, synthetic_runs)
+    assert result.returncode == 0, result.stderr
+    with (tmp_path / OUTPUTS[0]).open(newline="") as handle:
+        bills = {
+            row["state"]: float(row["bill_per_paid_unit_ft_billed"])
+            for row in csv.DictReader(handle)
+        }
+    assert bills["AZ"] == 2_000
+    assert bills["AR"] == 0
 
 
 @pytest.mark.parametrize("raw, expected", [

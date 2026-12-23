@@ -1,56 +1,73 @@
 # Child care subsidy totals
 
-We compare PolicyEngine US's 2026 state child care subsidy totals with what each state spent from the Child Care and Development Fund (CCDF) in fiscal year 2024. [`REPORT.md`](REPORT.md) gives the findings and the pull requests that follow from them.
+We compare PolicyEngine US's 2026 state child care subsidy totals with what each state spent from the Child Care and Development Fund (CCDF) in fiscal year 2024. [`REPORT.md`](REPORT.md) gives the findings.
 
 ## Contents
 
 | Path | What it holds |
 |---|---|
-| `REPORT.md` | The comparison, state by state, and what drives each gap |
-| `results/state_mechanisms.csv` and `.md` | One row per state, with the model's totals under each scenario, ACF's spending and caseloads, and the records and units the model pays |
-| `results/scenarios/` | National and state outputs of the five scenario runs on `main` |
-| `results/fixes/` | Runs of the Colorado, North Carolina and New Hampshire pull requests and of the `main` commit they branch from |
+| `REPORT.md` | The comparison and what drives each gap |
+| `results/state_mechanisms.csv` and `.md` | One row per state: the model's totals under each scenario, ACF's spending and caseloads, and the records and units the model pays |
+| `results/scenarios/` | National and state outputs of the five scenarios |
+| `results/unpaid_eligible_bills/` | Reported bills and family fees of eligible families that six states' programs don't pay |
+| `results/ga_priority_groups.json` | Georgia families with a bill that each eligibility test keeps |
 | `results/bill_split_by_age.json` | Where the dataset's child care spending lands by child age |
-| `results/vermont/` | Two-child Vermont cases before and after PolicyEngine/policyengine-us#10694 |
+| `results/teen_share_sweep.json` | Each program's payment with and without a 15-year-old's child care charge |
+| `results/open_pull_requests/` | Runs of pull requests in review and of the `main` commits they branch from |
+| `results/vermont/` | Vermont cases with two children |
 | `data/acf/` | The three ACF tables the comparison reads |
 | `scripts/` | The scripts that produce every file above |
 | `sources.md` | Each source's address, retrieval date and SHA-256 hash, and the model commits and dataset revision |
 
-## Reproduce
+## Set up
 
-Each scenario run loads the default dataset, Populace US 2024, from Hugging Face and takes about nine minutes. Check out PolicyEngine US at the commit a result file names, then point `PYTHONPATH` at that checkout:
+Each result file names the PolicyEngine US commit that produced it. Check out that commit and install its locked dependencies, then point `PYTHONPATH` at the checkout:
 
 ```bash
 git clone https://github.com/PolicyEngine/policyengine-us ../policyengine-us
-git -C ../policyengine-us checkout e53b426082cd8953b30d8ede8b944f2d5f7246be
-uv venv ../policyengine-us/.venv
-uv pip install --python ../policyengine-us/.venv/bin/python -e ../policyengine-us openpyxl
+git -C ../policyengine-us fetch origin pull/10720/head
+git -C ../policyengine-us checkout 194a498b97d6d30d8ccb310c89b8ba77f52d205b
+uv sync --project ../policyengine-us --frozen
+uv pip install --python ../policyengine-us/.venv/bin/python openpyxl
+export PYTHONPATH=../policyengine-us
+python=../policyengine-us/.venv/bin/python
 ```
 
-Run the five scenarios and classify the states:
+`sources.md` gives the dataset's revision and hash. Download it once and name the file:
 
 ```bash
-for s in base ft_billed ft_all rate_billed rate_all; do
-  PYTHONPATH=../policyengine-us ../policyengine-us/.venv/bin/python scripts/cc_gap.py "results/scenarios/main-${s//_/-}.json" 2026 "$s"
+data=$(uvx --from huggingface_hub hf download policyengine/populace-us populace_us_2024.h5 \
+  --revision 9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f)
+```
+
+## Run the scenarios
+
+A run on the whole dataset can need more than 16 GB of memory, so `scripts/run_group.py` runs 24 groups of whole states at unchanged weights, and `scripts/merge_groups.py` adds them up. Each group needs about 2 GB of memory.
+
+```bash
+for g in $(seq 0 23); do
+  $python scripts/run_group.py "$data" "$g" ../groups scripts/cc_gap.py 2026 \
+    base ft_billed ft_all rate_billed rate_all
 done
-../policyengine-us/.venv/bin/python -I scripts/classify_states.py results/scenarios data/acf results/state_mechanisms.csv results/state_mechanisms.md
+$python -I scripts/merge_groups.py ../groups results/scenarios
+$python -I scripts/classify_states.py results/scenarios data/acf \
+  results/state_mechanisms.csv results/state_mechanisms.md
 ```
 
-To regenerate the classification from the checked-in JSON and CSV files, run the last command with `python` in place of `../policyengine-us/.venv/bin/python`. The classifier uses only the Python standard library.
-
-With pytest installed, run `python -m pytest -q` from the repository root. The tests use the checked-in inputs and synthetic scenarios and require no dataset downloads.
-
-For a pull request's impact, fetch its head with `git -C ../policyengine-us fetch origin pull/<number>/head`, and run the base commit and the head with `IMPACT=1`, which also writes record-level `.npz` files beside the JSON:
+`scripts/run_group.py` also runs `unpaid_eligible_bills.py` (scenario `ft_billed`), `ga_priority_groups.py` and `bill_split_by_age.py` (scenario `base`) on a group. For the split by age, add the groups with `scripts/merge_bill_split.py`. The sweep uses synthetic families and needs no dataset:
 
 ```bash
-git -C ../policyengine-us checkout 040fe5686c956dfce960f7c55fa263687a5bf669
-IMPACT=1 PYTHONPATH=../policyengine-us ../policyengine-us/.venv/bin/python scripts/cc_gap.py results/fixes/base-040fe5686c.json 2026 base
-git -C ../policyengine-us fetch origin pull/10690/head
-git -C ../policyengine-us checkout 6e93ee2a214b108c4a01cdee3a195410b566b343
-IMPACT=1 PYTHONPATH=../policyengine-us ../policyengine-us/.venv/bin/python scripts/cc_gap.py results/fixes/co-6e93ee2a21.json 2026 base
-../policyengine-us/.venv/bin/python -I scripts/compare_impact.py results/fixes/base-040fe5686c results/fixes/co-6e93ee2a21 CO
+$python scripts/teen_share_sweep.py results/teen_share_sweep.json 2026
 ```
 
-At commit `378827969c5146731eb7f60e75e9e8f293e33460`, from PolicyEngine/policyengine-us#10678, `scripts/bill_split_by_age.py results/bill_split_by_age.json` writes the split by age, and `scripts/vt_multi_child_cases.py` prints the Vermont cases. Run both with the same `PYTHONPATH`.
+For a pull request in review, run `scripts/cc_gap.py` at the two commits `sources.md` lists, on the group that holds the state: group 11 for North Carolina and group 17 for Colorado.
 
-`scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
+`scripts/vt_multi_child_cases.py` prints the Vermont cases. `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
+
+## Check the figures
+
+`scripts/report_figures.py` computes the figures in `REPORT.md` from the committed files, and the tests fail when the report lacks one of them. The scripts for the state table and the figures use only the Python standard library.
+
+```bash
+uv run --no-project --with pytest --with openpyxl python -m pytest -q
+```
