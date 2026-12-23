@@ -48,10 +48,17 @@ Where we list a SHA-256 hash, it identifies the copy we read. `scripts/download_
   - Retrieved November 4, 2026
   - SHA-256: `deffc72afe0f5cba1567504b231e0f5c4eeb02e5d155b526924db7197773dded`
 - **Colorado, 8 CCR 1403-1, section 3.111**, the Child Care Assistance Program's activity requirement: https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31
+- **Colorado, 8 CCR 1403-1, sections [3.125(FFF)](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=101), [3.128(T)](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=116) and [3.130](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=118)**, what a county pays a provider, what a provider may charge a family, and the county reimbursement rates and care units
 - **Georgia Childcare and Parent Services, policy 7, "Priority Groups"**: https://caps.decal.ga.gov/assets/downloads/CAPS/07-CAPS_Policy-Priority%20Groups.pdf
 - **North Carolina, 10A NCAC 10 .0905**, the need for care: http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2010%20-%20subsidized%20child%20care/10a%20ncac%2010%20.0905.pdf
 
 The pull requests in `REPORT.md` cite the state law behind each change.
+
+## Colorado's county reimbursement rates
+
+- **CDEC, State-Established Daily Licensed Provider Reimbursement Rates**, effective [October 1, 2024](https://drive.google.com/file/d/1j9wqebwdFbZqNIpwuLcYEXgKqKvXagUf/view) and [October 1, 2025](https://drive.google.com/file/d/1wK5dCjkW_uqj06tTd0af9-fC6gAfGu5v/view).
+- **CDEC, County CCCAP Policies and Rate Plans**, 158 county rate plans from the [current folder](https://drive.google.com/drive/folders/1YSLL5Sn32NyKbp8Z0063ldFbAhQwfHW_) and its historical subfolders.
+- Retrieved November 8, 2026. `data/co_rates/sources.tsv` lists each file's Google Drive ID and SHA-256 hash, and `scripts/co_rates/download_co_rates.sh` checks each download against them.
 
 ## Model and data
 

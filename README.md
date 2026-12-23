@@ -15,7 +15,9 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 | `results/teen_share_sweep.json` | Each program's payment with and without a 15-year-old's child care charge, in three cases |
 | `results/open_pull_requests/` | Runs of pull requests in review and, for two of them, of the `main` commits they branch from |
 | `results/vermont/` | Vermont cases with two children |
+| `results/colorado/co_rates_parsed.json` | Colorado's child care reimbursement rates, parsed from the state's tables and the county rate plans |
 | `data/acf/` | The three ACF tables the comparison reads |
+| `data/co_rates/sources.tsv` | The Google Drive ID and SHA-256 hash of each Colorado rate source |
 | `scripts/` | The scripts that produce every file above |
 | `sources.md` | Each source's address, with a retrieval date and SHA-256 hash for the documents behind our figures, and the model commits and dataset revision |
 
@@ -95,10 +97,30 @@ We ran PolicyEngine/policyengine-us#10691 on the dataset as shipped (scenario `b
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
+## Check Colorado's county rates
+
+[PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723) caps Colorado's payment for each child at the county's rate. We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.
+
+- `scripts/co_rates/download_co_rates.sh` downloads the files that `data/co_rates/sources.tsv` lists, checks their hashes and writes a text copy of each.
+- `scripts/co_rates/parse_co_rates.py` reads those copies into `results/colorado/co_rates_parsed.json`. It checks each plan's licensed rates against the state table in force on the plan's date, and its rates for part-time and extended care against their shares of the full-time rate.
+- `scripts/co_rates/gen_co_rate_params.py` writes PolicyEngine US's three rate files from the parsed rates.
+- `scripts/co_rates/check_licensed.py` and `check_exempt.py` compare a checkout's rate files with the parsed rates, and exit with an error if one differs.
+
+```bash
+scripts/co_rates/download_co_rates.sh ../co-rates
+$python -I scripts/co_rates/parse_co_rates.py ../co-rates results/colorado/co_rates_parsed.json
+$python -I scripts/co_rates/gen_co_rate_params.py results/colorado/co_rates_parsed.json ../policyengine-us
+rates=../policyengine-us/policyengine_us/parameters/gov/states/co/ccap/rates
+$python -I scripts/co_rates/check_licensed.py results/colorado/co_rates_parsed.json $rates/licensed_center.yaml $rates/licensed_home.yaml
+$python -I scripts/co_rates/check_exempt.py results/colorado/co_rates_parsed.json $rates/qualified_exempt.yaml
+```
+
+At `611c85197a8bf2187fb1de4ace674adaf1c0c51d`, `gen_co_rate_params.py` writes the three files exactly as the pull request has them.
+
 ## Check the figures
 
 `scripts/report_figures.py` computes the model and ACF figures in `REPORT.md` from the committed files, and the tests fail when the report lacks one of them. The scripts for the state table and the figures use only the Python standard library.
 
 ```bash
-uv run --no-project --with pytest --with openpyxl python -m pytest -q
+uv run --no-project --with pytest --with openpyxl --with pyyaml python -m pytest -q
 ```
