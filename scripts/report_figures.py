@@ -13,6 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORDS = {1: "Only Georgia", 3: "Three", 6: "Six", 16: "Sixteen", 28: "Twenty-eight"}
+# Each state's own total for its program, from the documents REPORT.md links:
+# spending in state fiscal year 2024, or for Colorado, the 2023-24 appropriation.
+STATE_TOTALS = {"CT": 217_600_000, "CO": 162_100_000, "VT": 93_931_463}
 GROUPS = {
     "Pays from the file": "pays from the file",
     "Needs a care schedule": "needs a care schedule",
@@ -34,8 +37,8 @@ def number(text):
     return float(text.replace(",", ""))
 
 
-def billion(value):
-    return f"${value / 1e9:,.2f} billion"
+def billion(value, digits=2):
+    return f"${value / 1e9:,.{digits}f} billion"
 
 
 def million(value):
@@ -138,7 +141,6 @@ def figures():
         f"${shipped['GA']['subsidy']:,.0f}",
     ]
     out["Connecticut"] = [
-        million(shipped["CT"]["subsidy"]),
         million(schedule["CT"]["subsidy"]),
         billion(large["CT"]["subsidy"]),
         f"${shipped['CT']['subsidy'] / shipped['CT']['units_paid']:,.0f}",
@@ -151,7 +153,7 @@ def figures():
     assert set(above) == {"CT", "CO", "VT"}
     out["states above ACF"] = [
         f"| {name[s]} | {shipped[s]['subsidy'] / 1e6:,.1f} | {direct[s] / 1e6:,.1f} "
-        f"| {shipped[s]['units_paid']:,.0f} | {served[s]:,} |"
+        f"| {STATE_TOTALS[s] / 1e6:,.1f} | {shipped[s]['units_paid']:,.0f} | {served[s]:,} |"
         for s in above
     ] + [
         f"{name[s]} by {100 * (shipped[s]['subsidy'] / direct[s] - 1):.0f}%"
@@ -183,6 +185,42 @@ def figures():
         f"${age['assigned_by_age']['13-17'] / 1e9:,.1f} billion",
         f"${age['reported_spending_units_with_child'] / 1e9:,.1f} billion",
     ]
+    before, after = (
+        read_json(f"results/open_pull_requests/10691-{side}.json")["rows"]["NC"]
+        for side in ("base", "head")
+    )
+    out["North Carolina's need test"] = [
+        f"from {million(before['subsidy'])} to {million(after['subsidy'])}",
+        f"only {('no', 'one', 'two', 'three', 'four', 'five')[before['records_paid']]} "
+        "North Carolina records",
+        f"{100 * before['top1_share']:.0f}% of the state's total",
+        f"shows {million(shipped['NC']['subsidy'])}",
+    ]
+    before, after = (
+        read_json(f"results/open_pull_requests/10690-{side}.json")["rows"]["CO"]
+        for side in ("base", "head")
+    )
+    out["Colorado's activity test"] = [
+        f"from {million(before['subsidy'])} to {million(after['subsidy'])}"
+    ]
+    capped_run = {
+        run: read_json(f"results/open_pull_requests/10723-head-{run}.json")["rows"][
+            "CO"
+        ]
+        for run in ("base", "rate_billed")
+    }
+    out["Colorado's county rates"] = [
+        f"accounts for {billion(large['CO']['subsidy'], 1)}",
+        f"falls to {million(capped_run['rate_billed']['subsidy'])}",
+        f"total at {million(capped_run['base']['subsidy'])}",
+    ]
+    sweep = read_json("results/teen_share_sweep.json")["rows"]
+    assert len(sweep) == 51
+    assert all(
+        row[f"{run}_difference"] == 0
+        for row in sweep
+        for run in ("full_time", "no_schedule")
+    )
     return out
 
 

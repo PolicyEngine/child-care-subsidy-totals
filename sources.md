@@ -1,6 +1,6 @@
 # Sources
 
-Each file's SHA-256 hash identifies the copy we read. `scripts/download_sources.sh` checks the two ACF workbooks against these hashes before it extracts their tables.
+Where we list a SHA-256 hash, it identifies the copy we read. `scripts/download_sources.sh` checks the two ACF workbooks against these hashes before it extracts their tables.
 
 ## Spending and caseloads
 
@@ -10,12 +10,25 @@ Each file's SHA-256 hash identifies the copy we read. `scripts/download_sources.
   - Retrieved November 4, 2026
   - SHA-256: `a3ee490cbce4a54067f3f2da98ec622b0ad986422b7580b394a317004cc34b04`
   - Extracts: `data/acf/ccdf_table3a_fy2024.csv`, `data/acf/ccdf_table4a_fy2024.csv`
-- **FY 2024 CCDF Data Tables (Preliminary)**, Administration for Children and Families, Office of Child Care. Table 1 gives the average monthly adjusted number of families and children each state served.
+- **FY 2024 CCDF Data Tables (Preliminary)**, Administration for Children and Families, Office of Child Care. Table 1 gives the average monthly number of families and children in each state whose care CCDF funded.
   - Page: https://acf.gov/occ/data/fy-2024-ccdf-data-tables-preliminary
   - File: https://acf.gov/sites/default/files/documents/occ/FY2024-ccdf-data-tables-preliminary.xlsx
   - Retrieved November 4, 2026
   - SHA-256: `951479601b6ee67066352f06a0cc380e3200b4cb6700f6c207690e8174d2ac3f`
   - Extract: `data/acf/ccdf_fy2024_table1_children_served.csv`
+
+- **OEC at a glance 2024**, Connecticut Office of Early Childhood, page 2.
+  - File: https://www.ctoec.org/forms-documents/oec-at-a-glance-2024.pdf
+  - Retrieved December 23, 2026
+  - SHA-256: `7f9a337b120ae844b301de9bcb5222f9829b0df6c649d103d70ff2b48765396b`
+- **Staff budget briefing, fiscal year 2024-25, Department of Early Childhood**, Colorado Joint Budget Committee, page 10.
+  - File: https://content.leg.colorado.gov/sites/default/files/fy2024-25_earbrf.pdf
+  - Retrieved December 23, 2026
+  - SHA-256: `97dacfce074e94e80392f9d26cc9b28a8c0b714f8b3390e7b979a36eedfccbe1`
+- **Use of Child Care Special Fund**, Vermont Department for Children and Families, February 5, 2026, slide 5.
+  - File: https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Ways%20and%20Means/PreK/W~Janet%20McLaughlin~Use%20of%20Child%20Care%20Special%20Fund~2-5-2026.pdf
+  - Retrieved December 23, 2026
+  - SHA-256: `6c4d9f56b089057c6b4028f5d4a4a2d40f83530c6d2b25aa6e19796dacfac99b`
 
 ## Reported child care spending
 
@@ -28,13 +41,13 @@ Each file's SHA-256 hash identifies the copy we read. `scripts/download_sources.
 
 ## Law and guidance
 
+- **GAO-19-222R**, on waiting lists when CCDF funds run short: https://www.gao.gov/products/gao-19-222r
 - **45 CFR 98.20**, a child's eligibility for CCDF services, as in force on November 1, 2026: https://www.ecfr.gov/current/title-45/part-98/section-98.20
 - **Vermont Child Care Financial Assistance Program, "Understanding Payments"**, question 3, on paying the state rate whatever a provider charges.
   - File: https://outside.vermont.gov/dept/DCF/Shared%20Documents/CDD/CCFAP/CCFAP-Understanding-Payments.pdf#page=1
   - Retrieved November 4, 2026
   - SHA-256: `deffc72afe0f5cba1567504b231e0f5c4eeb02e5d155b526924db7197773dded`
 - **Colorado, 8 CCR 1403-1, section 3.111**, the Child Care Assistance Program's activity requirement: https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31
-
 - **Georgia Childcare and Parent Services, policy 7, "Priority Groups"**: https://caps.decal.ga.gov/assets/downloads/CAPS/07-CAPS_Policy-Priority%20Groups.pdf
 - **North Carolina, 10A NCAC 10 .0905**, the need for care: http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2010%20-%20subsidized%20child%20care/10a%20ncac%2010%20.0905.pdf
 
@@ -45,11 +58,12 @@ The pull requests in `REPORT.md` cite the state law behind each change.
 - **PolicyEngine US** (https://github.com/PolicyEngine/policyengine-us), at these commits:
   - `194a498b97d6d30d8ccb310c89b8ba77f52d205b`: every file in `results/` outside `results/open_pull_requests/`. It is the head of PolicyEngine/policyengine-us#10720. `main` at the merge, `9059d2ad87e4d4d110eafed88bc21f23705e9b7a`, holds the same code with a newer version number and changelog.
   - `cc7aa5c5d3c603764fd865b98313e780ba59371f` and `1807b1d5ccf50f1827b15eec84f6ed82b0048ae7`: PolicyEngine/policyengine-us#10691, North Carolina, before and after
-  - `6665af780d7473eeb438bcc03712ee2516b01a4d` and `6348b9bb406dce3cbc62fe1509aae44456fa85ef`: PolicyEngine/policyengine-us#10723, Colorado's county rates, before and after
+  - `611c85197a8bf2187fb1de4ace674adaf1c0c51d`: PolicyEngine/policyengine-us#10723, Colorado's county rates. It branches from `9059d2ad87`, so the state table gives the figures before the change.
+  - `040fe5686c956dfce960f7c55fa263687a5bf669` and `6e93ee2a214b108c4a01cdee3a195410b566b343`: PolicyEngine/policyengine-us#10690, Colorado's activity requirement, before and after, on a version of the model from November 2026
 - **PolicyEngine Core** 3.49.28
 - **Populace US 2024**, the default dataset at those commits: `hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909`
   - Revision: `9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f`
   - Size: 826,917,837 bytes
   - SHA-256: `6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84`
 
-We ran the model on December 23, 2026.
+We ran the model on December 23, 2026, except for the two runs for PolicyEngine/policyengine-us#10690, which date from November 2026.

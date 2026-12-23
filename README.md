@@ -13,7 +13,7 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 | `results/ga_priority_groups.json` | Georgia families with a bill that each eligibility test keeps |
 | `results/bill_split_by_age.json` | Where the dataset's child care spending lands by child age |
 | `results/teen_share_sweep.json` | Each program's payment with and without a 15-year-old's child care charge |
-| `results/open_pull_requests/` | Runs of pull requests in review and of the `main` commits they branch from |
+| `results/open_pull_requests/` | Runs of pull requests in review and, for two of them, of the `main` commits they branch from |
 | `results/vermont/` | Vermont cases with two children |
 | `data/acf/` | The three ACF tables the comparison reads |
 | `scripts/` | The scripts that produce every file above |
@@ -36,7 +36,8 @@ python=../policyengine-us/.venv/bin/python
 `sources.md` gives the dataset's revision and hash. Download it once and name the file:
 
 ```bash
-data=$(uvx --from huggingface_hub hf download policyengine/populace-us populace_us_2024.h5 \
+data=$(uvx --from huggingface_hub hf download --repo-type dataset \
+  policyengine/populace-us populace_us_2024.h5 \
   --revision 9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f)
 ```
 
@@ -54,19 +55,37 @@ $python -I scripts/classify_states.py results/scenarios data/acf \
   results/state_mechanisms.csv results/state_mechanisms.md
 ```
 
-`scripts/run_group.py` also runs `unpaid_eligible_bills.py` (scenario `ft_billed`), `ga_priority_groups.py` and `bill_split_by_age.py` (scenario `base`) on a group. For the split by age, add the groups with `scripts/merge_bill_split.py`. The sweep uses synthetic families and needs no dataset:
+`$python scripts/run_group.py "$data" -1 . x 2026` prints the states in each group by FIPS code.
+
+## Run the other comparisons
+
+`scripts/run_group.py` runs the other scripts too. It names each output after its scenario and group, so give each script a folder of its own:
+
+```bash
+for g in 7 13 17 18 20 21; do  # HI, NE, OK, NV, MT and ND
+  $python scripts/run_group.py "$data" "$g" ../unpaid scripts/unpaid_eligible_bills.py 2026 ft_billed
+done
+$python scripts/run_group.py "$data" 14 ../georgia scripts/ga_priority_groups.py 2026 base
+for g in $(seq 0 23); do
+  $python scripts/run_group.py "$data" "$g" ../split scripts/bill_split_by_age.py 2026 base
+done
+$python -I scripts/merge_bill_split.py ../split results/bill_split_by_age.json
+```
+
+Two more scripts use synthetic families and need no dataset:
 
 ```bash
 $python scripts/teen_share_sweep.py results/teen_share_sweep.json 2026
+$python scripts/vt_multi_child_cases.py > results/vermont/two_child_cases.txt
 ```
 
-For a pull request in review, run `scripts/cc_gap.py` at the two commits `sources.md` lists, on the group that holds the state: group 11 for North Carolina and group 17 for Colorado.
+To compare a pull request in review, check out each commit that `sources.md` lists for it. Then run `scripts/cc_gap.py` through `scripts/run_group.py` on group 11 for North Carolina or group 17 for Colorado.
 
-`scripts/vt_multi_child_cases.py` prints the Vermont cases. `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
+`scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
 ## Check the figures
 
-`scripts/report_figures.py` computes the figures in `REPORT.md` from the committed files, and the tests fail when the report lacks one of them. The scripts for the state table and the figures use only the Python standard library.
+`scripts/report_figures.py` computes the model and ACF figures in `REPORT.md` from the committed files, and the tests fail when the report lacks one of them. The scripts for the state table and the figures use only the Python standard library.
 
 ```bash
 uv run --no-project --with pytest --with openpyxl python -m pytest -q
