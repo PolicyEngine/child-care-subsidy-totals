@@ -63,10 +63,10 @@ The pull requests in `REPORT.md` cite the state law behind each change.
 ## Model and data
 
 - **PolicyEngine US** (https://github.com/PolicyEngine/policyengine-us), at these commits:
-  - `72aca2c86c4cbddc47d2546367c07059777b67b8`: every file in `results/` outside `results/open_pull_requests/` and `results/colorado/`. It is `main` at the merge of PolicyEngine/policyengine-us#10723.
+  - `72aca2c86c4cbddc47d2546367c07059777b67b8`: every file in `results/` outside `results/open_pull_requests/` and `results/colorado/`. It is `main` at the merge of PolicyEngine/policyengine-us#10723. Version 2.247.0, `e30da0e18410a2f1a585f2ceef2893c366ba5b3f`, holds the same code, while this checkout still reports 2.246.0.
   - `cc7aa5c5d3c603764fd865b98313e780ba59371f` and `1807b1d5ccf50f1827b15eec84f6ed82b0048ae7`: PolicyEngine/policyengine-us#10691, North Carolina, before and after
   - `040fe5686c956dfce960f7c55fa263687a5bf669` and `6e93ee2a214b108c4a01cdee3a195410b566b343`: PolicyEngine/policyengine-us#10690, Colorado's activity requirement, before and after, on a version of the model from November 2026
-- **PolicyEngine Core** 3.49.41 for the runs at `72aca2c86c4cbddc47d2546367c07059777b67b8`, and 3.49.28 for the PolicyEngine/policyengine-us#10691 runs
+- **PolicyEngine Core** 3.49.41 for the runs at `72aca2c86c4cbddc47d2546367c07059777b67b8`, and 3.49.28 for the PolicyEngine/policyengine-us#10691 runs. We didn't record the version for the PolicyEngine/policyengine-us#10690 runs.
 - **Populace US 2024**, the default dataset at those commits: `hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909`
   - Revision: `9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f`
   - Size: 826,917,837 bytes

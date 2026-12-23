@@ -10,7 +10,7 @@ Three features of the dataset account for much of the shortfall:
 
 In Connecticut and Colorado, our estimates exceed both ACF's figures and the states' own.
 
-We ran PolicyEngine US 2.246.0 on December 23, 2026. ACF's figures cover fiscal year 2024, and its family counts are preliminary. [`sources.md`](sources.md) gives the exact commits and dataset revision.
+We ran PolicyEngine US 2.247.0 on December 23, 2026. ACF's figures cover fiscal year 2024, and its family counts are preliminary. [`sources.md`](sources.md) gives the exact commits and dataset revision.
 
 ## What holds each program down
 

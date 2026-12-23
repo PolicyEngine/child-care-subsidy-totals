@@ -83,7 +83,7 @@ $python scripts/teen_share_sweep.py results/teen_share_sweep.json 2026
 $python scripts/vt_multi_child_cases.py > results/vermont/two_child_cases.txt
 ```
 
-To compare a pull request in review, fetch it and check out each commit that `sources.md` lists for it. Then run `scripts/cc_gap.py` on the group that holds the state, which is 11 for North Carolina and 17 for Colorado:
+To compare a pull request in review, fetch it and check out each commit that `sources.md` lists for it. Install the PolicyEngine Core version that `sources.md` gives for the run, then run `scripts/cc_gap.py` on the group that holds the state, which is 11 for North Carolina and 17 for Colorado:
 
 ```bash
 git -C ../policyengine-us fetch origin pull/10691/head
