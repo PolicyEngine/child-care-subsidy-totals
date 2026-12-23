@@ -10,13 +10,14 @@ Sources (under SRC_DIR, as scripts/co_rates/download_co_rates.sh leaves them):
 
 Usage: python -I parse_co_rates.py SRC_DIR OUT.json
 
-Checks (each raises on failure):
+If a check fails, the script exits with an error and writes no OUT.json:
 1. Each state table has 64 counties x 21 rows, one value per cell.
-2. In every county plan, the licensed Regular full-time rates equal the state
-   table in force on the plan's effective date (10/1/2024 table before
-   10/1/2025, 10/1/2025 table after), sub-bands inside one state band agree,
-   Tier 1 equals Tier 2 and Tier 4 equals Tier 5.
-3. In every plan, each Regular row's part-time rate is 55% of full time,
+2. SRC_DIR holds exactly the plans that data/co_rates/sources.tsv lists.
+3. In every plan that took effect on or after October 1, 2024, the licensed
+   Regular full-time rates equal the state table in force on the plan's
+   effective date, sub-bands inside one state band agree, Tier 1 equals Tier 2
+   and Tier 4 equals Tier 5.
+4. In every plan, each Regular row's part-time rate is 55% of full time,
    FT/PT is 155% and FT/FT is 200%, rounded half up to the cent.
 """
 
@@ -27,6 +28,7 @@ from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
+MANIFEST = Path(__file__).resolve().parents[2] / "data/co_rates/sources.tsv"
 STATE_TABLES = {
     "2024-10-01": "raw/rates_eff_2024-10-01.txt",
     "2025-10-01": "raw/rates_eff_2025-10-01.txt",
@@ -220,8 +222,13 @@ def main(src_dir: str, out_path: str):
     plan_files = sorted((base / "county_plans").glob("*.txt")) + sorted(
         (base / "county_plans/hist").glob("*.txt")
     )
+    rows = MANIFEST.read_text().splitlines()[1:]
+    listed = {str(Path(row.split("\t")[0]).with_suffix(".txt")) for row in rows}
+    listed = {path for path in listed if path.startswith("county_plans/")}
+    found = {str(path.relative_to(base)) for path in plan_files}
+    problems = [f"{path}: listed in sources.tsv but missing" for path in sorted(listed - found)]
+    problems += [f"{path}: not listed in sources.tsv" for path in sorted(found - listed)]
     plans = [parse_plan(p) for p in plan_files]
-    problems = []
     checked = 0
     for plan in plans:
         check_units(plan, problems)
@@ -258,11 +265,13 @@ def main(src_dir: str, out_path: str):
         "licensed_cells_checked": checked,
         "problems": problems,
     }
-    Path(out_path).write_text(json.dumps(result, indent=1))
     print(f"plans parsed: {len(plans)}; licensed cells checked against the state tables: {checked}")
     print(f"problems: {len(problems)}")
-    for p in problems[:60]:
+    for p in problems:
         print("  ", p)
+    if problems:
+        sys.exit(1)
+    Path(out_path).write_text(json.dumps(result, indent=1))
 
 
 if __name__ == "__main__":

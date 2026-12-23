@@ -99,23 +99,27 @@ We ran PolicyEngine/policyengine-us#10691 on the dataset as shipped (scenario `b
 
 ## Check Colorado's county rates
 
-[PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723) caps Colorado's payment for each child at the county's rate. We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.
+In [PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723), we cap Colorado's payment for each child at the county's rate. We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.
 
-- `scripts/co_rates/download_co_rates.sh` downloads the files that `data/co_rates/sources.tsv` lists, checks their hashes and writes a text copy of each.
-- `scripts/co_rates/parse_co_rates.py` reads those copies into `results/colorado/co_rates_parsed.json`. It checks each plan's licensed rates against the state table in force on the plan's date, and its rates for part-time and extended care against their shares of the full-time rate.
-- `scripts/co_rates/gen_co_rate_params.py` writes PolicyEngine US's three rate files from the parsed rates.
-- `scripts/co_rates/check_licensed.py` and `check_exempt.py` compare a checkout's rate files with the parsed rates, and exit with an error if one differs.
+- `scripts/co_rates/download_co_rates.sh` downloads the files that `data/co_rates/sources.tsv` lists, checks their hashes and writes a text copy of each. It needs `curl` and `pdftotext`.
+- `scripts/co_rates/parse_co_rates.py` reads those copies into `results/colorado/co_rates_parsed.json`. It stops with an error if a listed plan is missing, or if a plan that took effect on or after October 1, 2024 has different rates for licensed providers from the state's table. It also checks that each plan sets 55% of the full-time rate for part-time care, 155% for full-time plus part-time care, and 200% for two full-time units.
+- `scripts/co_rates/check_rates.py` compares a checkout's three rate files with the parsed rates, and stops with an error if it finds a rate, date or county that differs, is missing or doesn't belong.
+- `scripts/co_rates/gen_co_rate_params.py` writes the three rate files from the parsed rates.
 
 ```bash
+git -C ../policyengine-us fetch origin pull/10723/head
+git -C ../policyengine-us checkout 611c85197a8bf2187fb1de4ace674adaf1c0c51d
 scripts/co_rates/download_co_rates.sh ../co-rates
 $python -I scripts/co_rates/parse_co_rates.py ../co-rates results/colorado/co_rates_parsed.json
-$python -I scripts/co_rates/gen_co_rate_params.py results/colorado/co_rates_parsed.json ../policyengine-us
-rates=../policyengine-us/policyengine_us/parameters/gov/states/co/ccap/rates
-$python -I scripts/co_rates/check_licensed.py results/colorado/co_rates_parsed.json $rates/licensed_center.yaml $rates/licensed_home.yaml
-$python -I scripts/co_rates/check_exempt.py results/colorado/co_rates_parsed.json $rates/qualified_exempt.yaml
+rates=policyengine_us/parameters/gov/states/co/ccap/rates
+$python -I scripts/co_rates/check_rates.py results/colorado/co_rates_parsed.json ../policyengine-us/$rates
+$python -I scripts/co_rates/gen_co_rate_params.py results/colorado/co_rates_parsed.json ../generated
+for name in licensed_center licensed_home qualified_exempt; do
+  diff ../generated/$rates/$name.yaml ../policyengine-us/$rates/$name.yaml
+done
 ```
 
-At `611c85197a8bf2187fb1de4ace674adaf1c0c51d`, `gen_co_rate_params.py` writes the three files exactly as the pull request has them.
+At that commit, `check_rates.py` finds no differences, and `diff` prints nothing.
 
 ## Check the figures
 
