@@ -12,12 +12,12 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 | `results/unpaid_eligible_bills/` | Reported bills and family fees of eligible families that six states' programs don't pay |
 | `results/ga_priority_groups.json` | Georgia families with a bill that each eligibility test keeps |
 | `results/bill_split_by_age.json` | Where the dataset's child care spending lands by child age |
-| `results/teen_share_sweep.json` | Each program's payment with and without a 15-year-old's child care charge |
+| `results/teen_share_sweep.json` | Each program's payment with and without a 15-year-old's child care charge, in three cases |
 | `results/open_pull_requests/` | Runs of pull requests in review and, for two of them, of the `main` commits they branch from |
 | `results/vermont/` | Vermont cases with two children |
 | `data/acf/` | The three ACF tables the comparison reads |
 | `scripts/` | The scripts that produce every file above |
-| `sources.md` | Each source's address, retrieval date and SHA-256 hash, and the model commits and dataset revision |
+| `sources.md` | Each source's address, with a retrieval date and SHA-256 hash for the documents behind our figures, and the model commits and dataset revision |
 
 ## Set up
 
@@ -36,7 +36,7 @@ python=../policyengine-us/.venv/bin/python
 `sources.md` gives the dataset's revision and hash. Download it once and name the file:
 
 ```bash
-data=$(uvx --from huggingface_hub hf download --repo-type dataset \
+data=$(uvx --from huggingface_hub hf download -q --repo-type dataset \
   policyengine/populace-us populace_us_2024.h5 \
   --revision 9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f)
 ```
@@ -62,10 +62,13 @@ $python -I scripts/classify_states.py results/scenarios data/acf \
 `scripts/run_group.py` runs the other scripts too. It names each output after its scenario and group, so give each script a folder of its own:
 
 ```bash
-for g in 7 13 17 18 20 21; do  # HI, NE, OK, NV, MT and ND
+for pair in 7:HI 13:NE 17:OK 18:NV 20:MT 21:ND; do
+  g=${pair%%:*}
   $python scripts/run_group.py "$data" "$g" ../unpaid scripts/unpaid_eligible_bills.py 2026 ft_billed
+  cp "../unpaid/ft_billed-g$(printf %02d "$g").json" "results/unpaid_eligible_bills/${pair##*:}.json"
 done
 $python scripts/run_group.py "$data" 14 ../georgia scripts/ga_priority_groups.py 2026 base
+cp ../georgia/base-g14.json results/ga_priority_groups.json
 for g in $(seq 0 23); do
   $python scripts/run_group.py "$data" "$g" ../split scripts/bill_split_by_age.py 2026 base
 done
@@ -79,7 +82,16 @@ $python scripts/teen_share_sweep.py results/teen_share_sweep.json 2026
 $python scripts/vt_multi_child_cases.py > results/vermont/two_child_cases.txt
 ```
 
-To compare a pull request in review, check out each commit that `sources.md` lists for it. Then run `scripts/cc_gap.py` through `scripts/run_group.py` on group 11 for North Carolina or group 17 for Colorado.
+To compare a pull request in review, fetch it and check out each commit that `sources.md` lists for it. Then run `scripts/cc_gap.py` on the group that holds the state, which is 11 for North Carolina and 17 for Colorado:
+
+```bash
+git -C ../policyengine-us fetch origin pull/10723/head
+git -C ../policyengine-us checkout 611c85197a8bf2187fb1de4ace674adaf1c0c51d
+$python scripts/run_group.py "$data" 17 ../10723-head scripts/cc_gap.py 2026 \
+  base ft_billed rate_billed
+```
+
+We ran PolicyEngine/policyengine-us#10691 on the dataset as shipped (scenario `base`).
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 

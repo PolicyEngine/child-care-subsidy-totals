@@ -16,6 +16,7 @@ WORDS = {1: "Only Georgia", 3: "Three", 6: "Six", 16: "Sixteen", 28: "Twenty-eig
 # Each state's own total for its program, from the documents REPORT.md links:
 # spending in state fiscal year 2024, or for Colorado, the 2023-24 appropriation.
 STATE_TOTALS = {"CT": 217_600_000, "CO": 162_100_000, "VT": 93_931_463}
+CT_FAMILIES = 15_575  # Connecticut's monthly average, state fiscal year 2024
 GROUPS = {
     "Pays from the file": "pays from the file",
     "Needs a care schedule": "needs a care schedule",
@@ -144,7 +145,8 @@ def figures():
         million(schedule["CT"]["subsidy"]),
         billion(large["CT"]["subsidy"]),
         f"${shipped['CT']['subsidy'] / shipped['CT']['units_paid']:,.0f}",
-        f"${direct['CT'] / served['CT']:,.0f}",
+        f"${STATE_TOTALS['CT'] / CT_FAMILIES:,.0f} a family",
+        f"{CT_FAMILIES:,} families a month",
     ]
     above = sorted(
         (s for s in states if shipped[s]["subsidy"] > direct[s]),
@@ -212,15 +214,19 @@ def figures():
     out["Colorado's county rates"] = [
         f"accounts for {billion(large['CO']['subsidy'], 1)}",
         f"falls to {million(capped_run['rate_billed']['subsidy'])}",
-        f"total at {million(capped_run['base']['subsidy'])}",
+        f"a total of {million(capped_run['base']['subsidy'])}",
     ]
-    sweep = read_json("results/teen_share_sweep.json")["rows"]
+    sweep = {
+        row["state"]: row for row in read_json("results/teen_share_sweep.json")["rows"]
+    }
     assert len(sweep) == 51
-    assert all(
-        row[f"{run}_difference"] == 0
-        for row in sweep
-        for run in ("full_time", "no_schedule")
-    )
+    moved = [s for s, row in sweep.items() if row["low_charge_difference"] > 1]
+    assert "DC" in moved
+    out["teenager's charge"] = [
+        f"In {len(moved) - 1} states and DC",
+        f"gets ${sweep['CT']['low_charge_without_teen_charge']:,.0f}.",
+        f"rises to ${sweep['CT']['low_charge_with_teen_charge']:,.0f}",
+    ]
     return out
 
 
