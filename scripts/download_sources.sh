@@ -15,13 +15,22 @@ raw=data/raw
 mkdir -p "$raw"
 python=${PYTHON:-python3}
 
+if command -v shasum >/dev/null 2>&1; then
+  checksum=(shasum -a 256)
+elif command -v sha256sum >/dev/null 2>&1; then
+  checksum=(sha256sum)
+else
+  echo "Install shasum or sha256sum to verify the ACF workbooks." >&2
+  exit 1
+fi
+
 fetch() {
   local url=$1 name=$2 sha=$3
   local path="$raw/$name"
   if [ ! -s "$path" ]; then
     curl -fsSL --retry 3 -o "$path" "$url" || rm -f "$path"
   fi
-  if [ ! -s "$path" ] || [ "$(shasum -a 256 "$path" | cut -c1-64)" != "$sha" ]; then
+  if [ ! -s "$path" ] || [ "$("${checksum[@]}" "$path" | cut -c1-64)" != "$sha" ]; then
     echo "Save $url as $path (replacing any file there), then rerun this script." >&2
     exit 1
   fi

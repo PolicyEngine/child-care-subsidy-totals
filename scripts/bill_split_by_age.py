@@ -1,8 +1,9 @@
 """Where the default dataset's child care spending lands by child age in 2026.
 
 pre_subsidy_childcare_expenses splits each SPM unit's reported spending
-(spm_unit_pre_subsidy_childcare_expenses) evenly across members under 18. This
-script runs that formula on the default dataset and reports, weighted:
+(spm_unit_pre_subsidy_childcare_expenses) evenly across its members under 18,
+or in a unit without one, across older children who need care. This script runs
+that formula on the default dataset and reports, weighted:
 
 - reported spending in units with and without a member under 18;
 - the spending the split assigns to children aged 0-5, 6-12 and 13-17;
@@ -10,6 +11,9 @@ script runs that formula on the default dataset and reports, weighted:
 
 Run with PYTHONPATH set to a policyengine-us checkout:
     PYTHONPATH=<checkout> python bill_split_by_age.py OUT.json
+
+scripts/run_group.py runs it on a group of states, and scripts/merge_bill_split.py
+adds the groups.
 """
 
 import json

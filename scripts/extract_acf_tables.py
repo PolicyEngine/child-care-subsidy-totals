@@ -25,9 +25,6 @@ from pathlib import Path
 
 import openpyxl
 
-expenditures, data_tables, out_dir = (Path(a) for a in sys.argv[1:4])
-out_dir.mkdir(parents=True, exist_ok=True)
-
 
 def rows_below_header(sheet, first_header):
     rows = list(sheet.iter_rows(values_only=True))
@@ -59,12 +56,27 @@ def write(path, header, body):
             )
 
 
-book = openpyxl.load_workbook(expenditures, read_only=True, data_only=True)
-for sheet, name in [("Table 3a", "ccdf_table3a_fy2024.csv"), ("Table 4a", "ccdf_table4a_fy2024.csv")]:
-    header, body = rows_below_header(book[sheet], "State")
-    write(out_dir / name, header, body)
+def main():
+    expenditures, data_tables, out_dir = (Path(a) for a in sys.argv[1:4])
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-book = openpyxl.load_workbook(data_tables, read_only=True, data_only=True)
-header, body = rows_below_header(book["1. Children Served"], "State/Territory")
-write(out_dir / "ccdf_fy2024_table1_children_served.csv", ["state", "families", "children"], body)
-print(f"wrote three tables to {out_dir}")
+    book = openpyxl.load_workbook(expenditures, read_only=True, data_only=True)
+    for sheet, name in [
+        ("Table 3a", "ccdf_table3a_fy2024.csv"),
+        ("Table 4a", "ccdf_table4a_fy2024.csv"),
+    ]:
+        header, body = rows_below_header(book[sheet], "State")
+        write(out_dir / name, header, body)
+
+    book = openpyxl.load_workbook(data_tables, read_only=True, data_only=True)
+    _, body = rows_below_header(book["1. Children Served"], "State/Territory")
+    write(
+        out_dir / "ccdf_fy2024_table1_children_served.csv",
+        ["state", "families", "children"],
+        body,
+    )
+    print(f"wrote three tables to {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

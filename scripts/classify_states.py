@@ -18,15 +18,17 @@ shows what limits a state's total:
   so the program's own rate sets the payment wherever it sits below the charge.
 - ft_all and rate_all: the same for every unit with a child under 13.
 
-The mechanism column follows from those runs alone:
+The mechanism column uses the first matching rule.
 
 - "pays from the file": the base run pays at least $10,000.
-- "needs a care schedule": the base run pays nothing, and the full-time schedule
-  makes it pay at least $1 million. The program prices care from hours or days,
-  which the dataset doesn't carry.
-- "capped by small bills": a schedule still leaves the total under $1 million, and
+- "needs a care schedule": the full-time schedule for units with a reported bill
+  makes the total reach at least $1 million. The program prices care from hours
+  or days, which the dataset doesn't carry.
+- "bills below family fees": a schedule still leaves the total under $1 million, and
   the large bill lifts it to at least $1 million. The program pays the lesser of
   its rate and the family's bill, and the dataset's bills sit far below its rates.
+- "pays little even with a large bill": the large-bill run for units with a
+  reported bill also stays below $1 million.
 
 "Per paid unit under a large bill" divides the rate_billed total by the units it
 pays; a figure near $1,000,000 means the program pays the bill with no rate cap.
@@ -70,22 +72,42 @@ def number(text):
         return 0.0
 
 
-def table(name, key):
-    with open(sources / name) as handle:
-        return {row[key].strip().upper(): row for row in csv.DictReader(handle)}
+def table(name, key, *columns):
+    states = {state.strip().upper() for state in NAMES.values()}
+    rows = {}
+    with (sources / name).open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        missing = [column for column in (key, *columns) if column not in (reader.fieldnames or ())]
+        if missing:
+            raise ValueError(f"{name}: missing columns {', '.join(missing)}")
+        for row in reader:
+            if row[key] is None:
+                raise ValueError(f"{name}:{reader.line_num}: missing field {key!r}")
+            state = row[key].strip().upper()
+            if state not in states:
+                continue
+            if state in rows:
+                raise ValueError(f"{name}:{reader.line_num}: duplicate state {state}")
+            for column in columns:
+                if row[column] is None:
+                    raise ValueError(f"{name}:{reader.line_num}: missing field {column!r}")
+            rows[state] = row
+    return rows
 
 
 runs = {s: json.load(open(run_dir / f"main-{s}.json")) for s in SCENARIOS}
 commits = {s: runs[s]["commit"] for s in SCENARIOS}
-assert len(set(commits.values())) == 1, commits
-assert all(runs[s]["smoke_subsample"] in (None, 0, False) for s in SCENARIOS)
-spending = table("ccdf_table3a_fy2024.csv", "State")
-funds = table("ccdf_table4a_fy2024.csv", "State")
-served = table("ccdf_fy2024_table1_children_served.csv", "state")
+if len(set(commits.values())) != 1:
+    raise ValueError(f"scenario commits differ: {commits}")
+if any(runs[s]["smoke_subsample"] not in (None, 0, False) for s in SCENARIOS):
+    raise ValueError("smoke subsamples cannot be classified")
+spending = table("ccdf_table3a_fy2024.csv", "State", "Direct  Services", "Total Expenditures")
+funds = table("ccdf_table4a_fy2024.csv", "State", "Discretionary ARP Supplemental 4/")
+served = table("ccdf_fy2024_table1_children_served.csv", "state", "families")
 
 records = []
 for code, name in NAMES.items():
-    key = name.upper()
+    key = name.strip().upper()
     rows = {s: runs[s]["rows"][code] for s in SCENARIOS}
     total = {s: rows[s]["subsidy"] / 1e6 for s in SCENARIOS}
     if total["base"] >= 0.01:
@@ -93,7 +115,7 @@ for code, name in NAMES.items():
     elif total["ft-billed"] >= 1:
         mechanism = "needs a care schedule"
     elif total["rate-billed"] >= 1:
-        mechanism = "capped by small bills"
+        mechanism = "bills below family fees"
     else:
         mechanism = "pays little even with a large bill"
     large = rows["rate-billed"]
@@ -103,6 +125,7 @@ for code, name in NAMES.items():
     records.append(
         {
             "state": code,
+            "name": name,
             "mechanism": mechanism,
             "model_base_m": round(total["base"], 2),
             "model_ft_billed_m": round(total["ft-billed"], 2),
@@ -116,7 +139,9 @@ for code, name in NAMES.items():
             "acf_families": number(served[key]["families"]),
             "bill_per_paid_unit_ft_billed": round(
                 rows["ft-billed"]["bill_of_paid_units"]
-                / max(rows["ft-billed"]["units_paid"], 1)
+                / rows["ft-billed"]["units_paid"]
+                if rows["ft-billed"]["units_paid"]
+                else 0
             ),
             "per_paid_unit_large_bill": round(
                 large["subsidy"] / large["units_paid"] if large["units_paid"] else 0
@@ -129,7 +154,7 @@ with open(out_csv, "w", newline="") as handle:
     writer.writeheader()
     writer.writerows(records)
 
-order = ["pays from the file", "needs a care schedule", "capped by small bills"]
+order = ["pays from the file", "needs a care schedule", "bills below family fees"]
 national = {s: runs[s]["national"]["child_care_subsidies"] / 1e6 for s in SCENARIOS}
 with open(out_md, "w") as handle:
     handle.write(

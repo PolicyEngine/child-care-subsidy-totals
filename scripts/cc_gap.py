@@ -238,6 +238,7 @@ if os.environ.get("IMPACT"):
             "vt_ccfap",
             "vt_ccfap_family_benefit",
             "vt_child_care_subsidies",
+            "ne_child_care_subsidies",
         ],
         "household": [
             "household_benefits",
@@ -253,7 +254,8 @@ if os.environ.get("IMPACT"):
             "state_income_tax",
         ],
     }
-    impact = {"national": {}, "VT": {}}
+    states = ["VT", "NE"]
+    impact = {"national": {}, **{code: {} for code in states}}
     arrays = {}
     for entity, variables in VARIABLES.items():
         ids = arr(f"{entity}_id")
@@ -268,9 +270,10 @@ if os.environ.get("IMPACT"):
             values = arr(variable).astype(float)
             assert tbs.variables[variable].entity.key == entity, variable
             impact["national"][variable] = float((values * entity_weight).sum())
-            impact["VT"][variable] = float(
-                (values * entity_weight)[entity_state == "VT"].sum()
-            )
+            for code in states:
+                impact[code][variable] = float(
+                    (values * entity_weight)[entity_state == code].sum()
+                )
             arrays[f"{entity}__{variable}"] = values
         arrays[f"{entity}__id"] = ids
         arrays[f"{entity}__state"] = entity_state.astype(str)
@@ -280,7 +283,7 @@ if os.environ.get("IMPACT"):
     deep = arr("spm_unit_is_in_deep_spm_poverty", map_to="person").astype(float)
     for label, mask in {
         "national": np.ones_like(person_weight, bool),
-        "VT": person_state == "VT",
+        **{code: person_state == code for code in states},
     }.items():
         for group, members in {
             "all": mask,
@@ -298,9 +301,13 @@ if os.environ.get("IMPACT"):
 import policyengine_us
 
 tree = os.path.dirname(os.path.dirname(policyengine_us.__file__))
-commit = subprocess.run(
-    ["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=tree
-).stdout.strip()
+# A tree exported from a commit has no git folder, so the caller names it.
+commit = (
+    os.environ.get("CC_COMMIT")
+    or subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=tree
+    ).stdout.strip()
+)
 result = {
     "year": year,
     "scenario": scenario,
