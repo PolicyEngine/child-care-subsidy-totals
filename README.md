@@ -91,7 +91,7 @@ $python scripts/run_group.py "$data" 17 ../10723-head scripts/cc_gap.py 2026 \
   base ft_billed rate_billed
 ```
 
-We ran PolicyEngine/policyengine-us#10691 on the dataset as shipped (scenario `base`).
+In `results/open_pull_requests/`, `10723-head-base.json` holds the output `../10723-head/base-g17.json`, and the other two PolicyEngine/policyengine-us#10723 files hold the other two scenarios. We ran PolicyEngine/policyengine-us#10691 and PolicyEngine/policyengine-us#10690 only on the dataset as shipped, before the pull request (`-base`) and after it (`-head`). The PolicyEngine/policyengine-us#10690 runs cover every state.
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
