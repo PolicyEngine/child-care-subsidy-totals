@@ -223,7 +223,7 @@ def figures():
     moved = [s for s, row in sweep.items() if row["low_charge_difference"] > 1]
     assert "DC" in moved
     out["teenager's charge"] = [
-        f"In {len(moved) - 1} states and DC",
+        f"In at least {len(moved) - 1} states and DC",
         f"gets ${sweep['CT']['low_charge_without_teen_charge']:,.0f}.",
         f"rises to ${sweep['CT']['low_charge_with_teen_charge']:,.0f}",
     ]
