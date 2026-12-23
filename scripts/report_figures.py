@@ -205,17 +205,6 @@ def figures():
     out["Colorado's activity test"] = [
         f"from {million(before['subsidy'])} to {million(after['subsidy'])}"
     ]
-    capped_run = {
-        run: read_json(f"results/open_pull_requests/10723-head-{run}.json")["rows"][
-            "CO"
-        ]
-        for run in ("base", "rate_billed")
-    }
-    out["Colorado's county rates"] = [
-        f"accounts for {billion(large['CO']['subsidy'], 1)}",
-        f"falls to {million(capped_run['rate_billed']['subsidy'])}",
-        f"a total of {million(capped_run['base']['subsidy'])}",
-    ]
     sweep = {
         row["state"]: row for row in read_json("results/teen_share_sweep.json")["rows"]
     }

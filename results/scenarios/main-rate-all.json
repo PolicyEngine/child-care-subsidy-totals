@@ -3,11 +3,11 @@
  "scenario": "rate_all",
  "dataset": "hf://datasets/policyengine/populace-us/populace_us_2024.h5@populace-us-2024-spm-20260909",
  "smoke_subsample": null,
- "commit": "194a498b97d6d30d8ccb310c89b8ba77f52d205b",
+ "commit": "72aca2c86c4cbddc47d2546367c07059777b67b8",
  "state_groups": 24,
  "national": {
-  "child_care_subsidies": 361640761987.5164,
-  "household_child_care_subsidies": 361640761987.5164,
+  "child_care_subsidies": 198450256697.76062,
+  "household_child_care_subsidies": 198450256697.76062,
   "childcare_expenses": 31055853017820.273,
   "bill": 83755554870.52675,
   "units_with_bill": 8743793.069236558,
@@ -174,14 +174,14 @@
    "childcare_expenses_after_subsidy": 3863319621881.5947
   },
   "CO": {
-   "top1_share": 0.08143987485379901,
-   "top3_share": 0.2295894687348327,
-   "effective_paid_records": 17.991895526576283,
+   "top1_share": 0.10681711090152844,
+   "top3_share": 0.26667525480366966,
+   "effective_paid_records": 17.46850040042351,
    "program": "co_child_care_subsidies",
    "eligibility_variables": [
     "co_ccap_eligible"
    ],
-   "subsidy": 167407766684.50223,
+   "subsidy": 4217261394.7464924,
    "subsidy_outside_state": 0.0,
    "records_paid": 110,
    "units_paid": 198955.22629431682,
@@ -195,13 +195,13 @@
    "records_with_bill": 88,
    "units_with_kid13_and_bill": 91282.21527098399,
    "bill_total": 1050063053.432391,
-   "subsidy_with_bill": 30336831394.895863,
-   "subsidy_no_bill": 137070935289.60634,
-   "subsidy_above_bill": 167135993510.97845,
+   "subsidy_with_bill": 720260363.6789484,
+   "subsidy_no_bill": 3497001031.067545,
+   "subsidy_above_bill": 3945488221.222744,
    "bill_of_paid_units": 271773173.523749,
    "household_records": 1164,
    "effective_households": 145.4406985103349,
-   "household_counted": 167407766684.5022,
+   "household_counted": 4217261394.7464924,
    "childcare_expenses_after_subsidy": 462712289822.89734
   },
   "CT": {
