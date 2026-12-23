@@ -168,7 +168,7 @@ def figures():
     out["take-up"] = [
         f"{len(every)} of the {len(file_paid)}",
         f"{paid(shipped, file_paid, 'units_paid'):,.0f}",
-        f"{add(served, file_paid):,}",
+        f"{add(served, file_paid):,.0f}",
     ]
     out["Vermont above its bills"] = [
         million(shipped["VT"]["subsidy_above_bill"]),

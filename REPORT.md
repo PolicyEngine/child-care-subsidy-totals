@@ -1,8 +1,8 @@
 # Child care subsidies in PolicyEngine US, 2026
 
-We estimate $1.64 billion of state child care subsidies in 2026, using PolicyEngine US and its default dataset, Populace US 2024. States spent far more. The Administration for Children and Families (ACF) reports that the 50 states and DC spent $29.25 billion of federal and state Child Care and Development Fund (CCDF) money in fiscal year 2024, or $18.56 billion without the one-time supplemental funds of the American Rescue Plan Act (ARP). They spent $20.62 billion of the total on direct services, which exceeds our estimate by $18.98 billion. Our estimate falls 92% short.
+We estimate $1.64 billion of state child care subsidies in 2026, using PolicyEngine US and its default dataset, Populace US 2024. States spent far more. The Administration for Children and Families (ACF) reports that the 50 states and DC spent $29.25 billion of federal and state Child Care and Development Fund (CCDF) money in fiscal year 2024, or $18.56 billion without the one-time supplemental funds of the American Rescue Plan Act (ARP). They spent $20.62 billion of the total on direct services. Our estimate falls short of that by $18.98 billion, or 92%.
 
-Most of the shortfall starts in the dataset:
+Three features of the dataset hold our total down:
 
 - Populace US 2024 records no hours or days of care, and 28 of the 51 programs pay nothing without them.
 - It records what families say they paid for care. The model reads that amount as the provider's full bill, and most programs pay no more than the bill.
@@ -12,7 +12,7 @@ In three states (Connecticut, Colorado and Vermont), our estimates exceed what A
 
 ## What holds each program down
 
-PolicyEngine US models one child care subsidy program for each of the 50 states and DC. We ran the model for 2026 on the dataset as shipped, and again after two changes to the inputs. First, we gave every child under 13 in a unit with a child care bill a full-time schedule: 8 hours a day, 5 days a week and 21 days a month. Then we also raised each of those bills to $1 million a year, so that the states' own rates set the payments. We sort the programs by the first run in which they pay.
+PolicyEngine US models one child care subsidy program for each of the 50 states and DC. We ran the model for 2026 on the dataset as shipped, and again after two changes to the inputs. The model works with Supplemental Poverty Measure (SPM) units, which group people who live together and share resources. First, we gave every child under 13 in a unit with a child care bill a full-time schedule: 8 hours a day, 5 days a week and 21 days a month. Then we also raised each of those bills to $1 million a year, so that the states' own rates set the payments. We sort the programs by the first run in which they pay.
 
 | Group | Programs | As shipped ($M) | Full-time schedule ($M) | Schedule and $1 million bill ($M) | ACF direct services ($M) | ACF total less ARP supplemental ($M) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -64,7 +64,7 @@ These totals rest on few survey records. The largest single record accounts for 
 
 We are reviewing three pull requests that add state rules to the model.
 
-- **North Carolina's need for care.** The state pays only when parents need care for a reason it accepts, such as work or school. [PolicyEngine/policyengine-us#10691](https://github.com/PolicyEngine/policyengine-us/pull/10691) adds that test, and we estimate that North Carolina's subsidies then fall from $127.1 million to $2.0 million. The model pays only four North Carolina records before the change, and one of them carries 98% of the total.
+- **North Carolina's need for care.** The state pays only when parents need care for a reason it accepts, such as work or school. [PolicyEngine/policyengine-us#10691](https://github.com/PolicyEngine/policyengine-us/pull/10691) adds that test, and we estimate that North Carolina's subsidies then fall from $127.1 million to $2.0 million. Without the test, the model pays only four North Carolina records, and one of them accounts for 98% of the state's total.
 - **Colorado's activity requirement.** Colorado also requires parents to work, study or take part in another eligible activity ([8 CCR 1403-1](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31)). [PolicyEngine/policyengine-us#10690](https://github.com/PolicyEngine/policyengine-us/pull/10690) adds that test. We haven't estimated its effect.
 - **Colorado's county rates.** [PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723) adds each county's rates and has the model cap Colorado's payments at them. With the caps, we still estimate $203.7 million for Colorado.
 
