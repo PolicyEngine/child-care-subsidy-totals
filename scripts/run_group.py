@@ -63,6 +63,10 @@ def cut(source, states, target):
             assert len(tables[entity]) == len(ids)
     with pd.HDFStore(target, "w", complevel=5, complib="blosc") as store:
         for name, table in tables.items():
+            if isinstance(table, pd.DataFrame):
+                # pandas 3.0.0 can't write its own text type to this format.
+                text = table.select_dtypes("str").columns
+                table = table.astype(dict.fromkeys(text, object))
             store.put(name, table)
 
 
