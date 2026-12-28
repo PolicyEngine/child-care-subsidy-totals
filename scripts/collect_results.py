@@ -35,7 +35,7 @@ def collect_others(runs, results):
     assert not failed, failed
     base = json.loads((results / "scenarios/main-base.json").read_text())["rows"]
     swept = sorted(row["state"] for row in sweep)
-    assert swept == sorted(base), sorted(set(swept) ^ set(base))
+    assert swept == sorted(base), f"swept {swept}, not {sorted(base)}"
     shutil.copy(runs / "teen_share_sweep.json", results)
     shutil.copy(runs / "two_child_cases.txt", results / "vermont")
 
