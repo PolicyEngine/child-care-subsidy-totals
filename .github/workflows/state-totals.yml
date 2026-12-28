@@ -19,6 +19,8 @@ jobs:
   dataset:
     runs-on: ubuntu-latest
     steps:
+      - name: Require a full commit SHA
+        run: '[[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]'
       - id: cache
         uses: actions/cache@v5
         with:
@@ -28,7 +30,7 @@ jobs:
         run: |
           curl -sSfL -o populace_us_2024.h5 \
             "https://huggingface.co/datasets/policyengine/populace-us/resolve/$REVISION/populace_us_2024.h5"
-          echo "$SHA256  populace_us_2024.h5" | sha256sum -c -
+      - run: echo "$SHA256  populace_us_2024.h5" | sha256sum -c -
 
   run:
     needs: dataset
@@ -60,6 +62,8 @@ jobs:
           path: populace_us_2024.h5
           key: populace-${{ env.SHA256 }}
           fail-on-cache-miss: true
+      - if: matrix.group != 'synthetic'
+        run: echo "$SHA256  populace_us_2024.h5" | sha256sum -c -
       - name: Run the synthetic families
         if: matrix.group == 'synthetic'
         run: |
@@ -90,12 +94,7 @@ jobs:
           pattern: group-*
           path: out
           merge-multiple: true
-      - run: |
-          mkdir -p merged/scenarios
-          python -I scripts/merge_groups.py out/groups merged/scenarios
-          python -I scripts/merge_bill_split.py out/split merged/bill_split_by_age.json
-          python -I scripts/classify_states.py merged/scenarios data/acf merged/state_mechanisms.csv merged/state_mechanisms.md
-          cp -r out/unpaid out/georgia out/teen_share_sweep.json out/two_child_cases.txt merged/
+      - run: python -I scripts/collect_results.py out merged data/acf "$COMMIT"
       - uses: actions/upload-artifact@v5
         with:
           name: results

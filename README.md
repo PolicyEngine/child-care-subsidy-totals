@@ -98,10 +98,16 @@ In `results/open_pull_requests/`, names ending in `-base` hold the run before th
 
 ## Run everything on GitHub
 
-The [State totals workflow](.github/workflows/state-totals.yml) runs all of these scripts, except the ones for Colorado's rates, on GitHub's runners in under ten minutes. It takes the full SHA of a PolicyEngine US commit and saves the merged files as the `results` artifact:
+The [State totals workflow](.github/workflows/state-totals.yml) runs the scenarios and the other comparisons above on GitHub's runners, except the pull requests in review. It takes the full SHA of a PolicyEngine US commit and reads the ACF tables in `data/acf/`. A run took about six minutes on December 28, 2026.
 
 ```bash
 gh workflow run state-totals.yml -f commit=72aca2c86c4cbddc47d2546367c07059777b67b8
+```
+
+The run saves its files as the `results` artifact, laid out like `results/`. `scripts/collect_results.py` stops the run if a file is missing or comes from another commit. Replace the committed files with them, giving the run's ID:
+
+```bash
+gh run download <run ID> -n results -D /tmp/results && cp -R /tmp/results/. results/
 ```
 
 ## Check Colorado's county rates
@@ -128,5 +134,6 @@ scripts/co_rates/download_co_rates.sh ../co-rates &&
 `scripts/report_figures.py` computes the model and ACF figures in `REPORT.md` from the committed files, and the tests fail when the report lacks one of them. The scripts for the state table and the figures use only the Python standard library.
 
 ```bash
-uv run --no-project --with pytest --with openpyxl --with pyyaml python -m pytest -q
+uv run --no-project --with pytest --with openpyxl --with pyyaml \
+  --with pandas==3.0.0 --with tables==3.11.1 python -m pytest -q
 ```
