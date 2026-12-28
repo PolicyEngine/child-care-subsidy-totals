@@ -1,0 +1,104 @@
+name: State totals
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of the PolicyEngine US commit to run
+        required: true
+  push:
+    branches: [state-runs]
+
+permissions:
+  contents: read
+
+env:
+  COMMIT: ${{ inputs.commit || '6700df6660f5a57e9d5acc1bad25c3dc9d68d077' }}
+  REVISION: 9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f
+  SHA256: 6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84
+  PYTHONPATH: ${{ github.workspace }}/policyengine-us
+
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    steps:
+      - id: cache
+        uses: actions/cache@v5
+        with:
+          path: populace_us_2024.h5
+          key: populace-${{ env.SHA256 }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o populace_us_2024.h5 \
+            "https://huggingface.co/datasets/policyengine/populace-us/resolve/$REVISION/populace_us_2024.h5"
+          echo "$SHA256  populace_us_2024.h5" | sha256sum -c -
+
+  run:
+    needs: dataset
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        group: [synthetic, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    env:
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: PolicyEngine/policyengine-us
+          ref: ${{ env.COMMIT }}
+          path: policyengine-us
+      - uses: astral-sh/setup-uv@v7
+      - name: Install the model's locked dependencies
+        run: |
+          uv sync --project policyengine-us --frozen
+          echo "$PWD/policyengine-us/.venv/bin" >> "$GITHUB_PATH"
+          mkdir -p out/groups out/split out/unpaid out/georgia
+      - if: matrix.group != 'synthetic'
+        uses: actions/cache/restore@v5
+        with:
+          path: populace_us_2024.h5
+          key: populace-${{ env.SHA256 }}
+          fail-on-cache-miss: true
+      - name: Run the synthetic families
+        if: matrix.group == 'synthetic'
+        run: |
+          python scripts/teen_share_sweep.py out/teen_share_sweep.json 2026
+          python scripts/vt_multi_child_cases.py > out/two_child_cases.txt
+      - name: Run the group's states
+        if: matrix.group != 'synthetic'
+        run: |
+          run() { python scripts/run_group.py populace_us_2024.h5 "$GROUP" "$@"; }
+          run out/groups scripts/cc_gap.py 2026 base ft_billed ft_all rate_billed rate_all
+          run out/split scripts/bill_split_by_age.py 2026 base
+          case "$GROUP" in
+            7|13|17|18|20|21) run out/unpaid scripts/unpaid_eligible_bills.py 2026 ft_billed ;;
+            14) run out/georgia scripts/ga_priority_groups.py 2026 base ;;
+          esac
+      - uses: actions/upload-artifact@v5
+        with:
+          name: group-${{ matrix.group }}
+          path: out
+
+  merge:
+    needs: run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: group-*
+          path: out
+          merge-multiple: true
+      - run: |
+          mkdir -p merged/scenarios
+          python -I scripts/merge_groups.py out/groups merged/scenarios
+          python -I scripts/merge_bill_split.py out/split merged/bill_split_by_age.json
+          python -I scripts/classify_states.py merged/scenarios data/acf merged/state_mechanisms.csv merged/state_mechanisms.md
+          cp -r out/unpaid out/georgia out/teen_share_sweep.json out/two_child_cases.txt merged/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: results
+          path: merged
