@@ -96,6 +96,14 @@ In `results/open_pull_requests/`, names ending in `-base` hold the run before th
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
+## Run everything on GitHub
+
+The [State totals workflow](.github/workflows/state-totals.yml) runs all of these scripts, except the ones for Colorado's rates, on GitHub's runners in under ten minutes. It takes the full SHA of a PolicyEngine US commit and saves the merged files as the `results` artifact:
+
+```bash
+gh workflow run state-totals.yml -f commit=72aca2c86c4cbddc47d2546367c07059777b67b8
+```
+
 ## Check Colorado's county rates
 
 PolicyEngine US caps Colorado's payment for each child at the county's rate ([PolicyEngine/policyengine-us#10723](https://github.com/PolicyEngine/policyengine-us/pull/10723)). We took the rates from two state tables and 158 county rate plans that Colorado's Department of Early Childhood (CDEC) publishes.

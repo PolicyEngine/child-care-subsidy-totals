@@ -5,14 +5,12 @@ on:
       commit:
         description: Full SHA of the PolicyEngine US commit to run
         required: true
-  push:
-    branches: [state-runs]
 
 permissions:
   contents: read
 
 env:
-  COMMIT: ${{ inputs.commit || '6700df6660f5a57e9d5acc1bad25c3dc9d68d077' }}
+  COMMIT: ${{ inputs.commit }}
   REVISION: 9a814a3b3b53c0ecd6e1737b6ec862c31300ef6f
   SHA256: 6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84
   PYTHONPATH: ${{ github.workspace }}/policyengine-us
