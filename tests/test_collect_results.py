@@ -7,6 +7,7 @@ import pytest
 SCRIPT = Path(__file__).parents[1] / "scripts/collect_results.py"
 collect = runpy.run_path(str(SCRIPT))
 COMMIT = "a" * 40
+STATES = ["AK", "HI", "NY"]
 
 
 @pytest.fixture
@@ -18,8 +19,11 @@ def runs(tmp_path):
         data = {"commit": COMMIT, "states": {state: {}}}
         (folder / f"unpaid/ft_billed-g{group:02d}.json").write_text(json.dumps(data))
     (folder / "georgia/base-g14.json").write_text(json.dumps({"commit": COMMIT}))
-    rows = [{"state": str(i)} for i in range(51)]
-    write_sweep(folder, rows)
+    write_sweep(folder, [{"state": state} for state in STATES])
+    scenarios = tmp_path / "results/scenarios"
+    scenarios.mkdir(parents=True)
+    base = {"commit": COMMIT, "rows": {state: {} for state in STATES}}
+    (scenarios / "main-base.json").write_text(json.dumps(base))
     (folder / "two_child_cases.txt").write_text(f"policyengine_us at {COMMIT}\n")
     return folder
 
@@ -39,7 +43,7 @@ def run(runs, commit=COMMIT):
 def test_files_take_the_paths_the_repository_uses(runs):
     committed = SCRIPT.parents[1] / "results"
     files = run(runs)
-    assert len(files) == 9
+    assert len(files) == 10
     assert all((committed / file).is_file() for file in files)
 
 
@@ -59,14 +63,17 @@ def test_a_missing_file_stops_it(runs, missing):
 
 
 @pytest.mark.parametrize(
-    "rows",
+    "last",
     [
-        [{"state": str(i)} for i in range(50)],
-        [{"state": str(i)} for i in range(50)] + [{"state": "NY", "error": "x"}],
+        [],
+        [{"state": "NY", "error": "x"}],
+        [{"state": "HI"}],
+        [{"state": "XX"}],
+        [{"state": "NY"}, {"state": "NY"}],
     ],
 )
-def test_a_failed_or_absent_program_stops_it(runs, rows):
-    write_sweep(runs, rows)
+def test_a_failed_absent_repeated_or_unknown_state_stops_it(runs, last):
+    write_sweep(runs, [{"state": "AK"}, {"state": "HI"}, *last])
     with pytest.raises(AssertionError):
         run(runs)
 

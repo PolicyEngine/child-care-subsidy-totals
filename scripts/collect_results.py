@@ -15,7 +15,6 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 UNPAID = {"HI": 7, "NE": 13, "OK": 17, "NV": 18, "MT": 20, "ND": 21}
-STATES = 51
 
 
 def merge(script, *args):
@@ -33,7 +32,10 @@ def collect_others(runs, results):
     shutil.copy(runs / "georgia/base-g14.json", results / "ga_priority_groups.json")
     sweep = json.loads((runs / "teen_share_sweep.json").read_text())["rows"]
     failed = [row["state"] for row in sweep if "error" in row]
-    assert len(sweep) == STATES and not failed, (len(sweep), failed)
+    assert not failed, failed
+    base = json.loads((results / "scenarios/main-base.json").read_text())["rows"]
+    swept = sorted(row["state"] for row in sweep)
+    assert swept == sorted(base), sorted(set(swept) ^ set(base))
     shutil.copy(runs / "teen_share_sweep.json", results)
     shutil.copy(runs / "two_child_cases.txt", results / "vermont")
 

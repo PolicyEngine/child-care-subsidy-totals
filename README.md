@@ -107,7 +107,8 @@ gh workflow run state-totals.yml -f commit=72aca2c86c4cbddc47d2546367c07059777b6
 The run saves its files as the `results` artifact, laid out like `results/`. `scripts/collect_results.py` stops the run if a file is missing or comes from another commit. Replace the committed files with them, giving the run's ID:
 
 ```bash
-gh run download <run ID> -n results -D /tmp/results && cp -R /tmp/results/. results/
+new=$(mktemp -d)
+gh run download <run ID> -n results -D "$new" && cp -R "$new"/. results/
 ```
 
 ## Check Colorado's county rates
