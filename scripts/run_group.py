@@ -43,6 +43,16 @@ def state_groups(state_fips):
     return groups
 
 
+def plain_text(table):
+    """Store text as objects: pandas 3.0.0 can't write its own text type.
+
+    The text reads back as it was. The nullable "string" type would not, so it
+    stays, and pandas 3.0.0 stops on it.
+    """
+    text = [name for name, dtype in table.dtypes.items() if dtype == "str"]
+    return table.astype(dict.fromkeys(text, object))
+
+
 def cut(source, states, target):
     """Write the households of the given states, and the people in them."""
     with pd.HDFStore(source, "r") as store:
@@ -63,6 +73,8 @@ def cut(source, states, target):
             assert len(tables[entity]) == len(ids)
     with pd.HDFStore(target, "w", complevel=5, complib="blosc") as store:
         for name, table in tables.items():
+            if isinstance(table, pd.DataFrame):
+                table = plain_text(table)
             store.put(name, table)
 
 
