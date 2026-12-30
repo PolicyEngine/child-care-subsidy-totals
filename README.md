@@ -23,11 +23,13 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 
 ## Set up
 
-Each result file names the PolicyEngine US commit that produced it. Check out that commit and install its locked dependencies, then point `PYTHONPATH` at the checkout:
+Each JSON file that a model run writes names its PolicyEngine US commit, and so does `results/vermont/two_child_cases.txt`. `scripts/classify_states.py` builds the two `state_mechanisms` files from `results/scenarios/`, and only the Markdown one names the commit, in short form. Colorado's parsed rates come from the state's documents, not from the model.
+
+Every run uses the commit below, except those in `results/open_pull_requests/`. Check it out and install its locked dependencies, then point `PYTHONPATH` at the checkout:
 
 ```bash
 git clone https://github.com/PolicyEngine/policyengine-us ../policyengine-us
-git -C ../policyengine-us checkout 72aca2c86c4cbddc47d2546367c07059777b67b8
+git -C ../policyengine-us checkout 9ef86e9dd8bf27e43fa2d5823c973d4a02496f8b
 uv sync --project ../policyengine-us --frozen
 uv pip install --python ../policyengine-us/.venv/bin/python openpyxl
 export PYTHONPATH=../policyengine-us
@@ -83,16 +85,7 @@ $python scripts/teen_share_sweep.py results/teen_share_sweep.json 2026
 $python scripts/vt_multi_child_cases.py > results/vermont/two_child_cases.txt
 ```
 
-To compare a pull request in review, fetch it and check out each commit that `sources.md` lists for it. Install the PolicyEngine Core version that `sources.md` gives for the run, then run `scripts/cc_gap.py` on the group that holds the state, which is 11 for North Carolina and 17 for Colorado:
-
-```bash
-git -C ../policyengine-us fetch origin pull/10691/head
-git -C ../policyengine-us checkout 1807b1d5ccf50f1827b15eec84f6ed82b0048ae7
-$python scripts/run_group.py "$data" 11 ../10691-head scripts/cc_gap.py 2026 base
-cp ../10691-head/base-g11.json results/open_pull_requests/10691-head.json
-```
-
-In `results/open_pull_requests/`, names ending in `-base` hold the run before the pull request, and names ending in `-head` hold the run after it. The PolicyEngine/policyengine-us#10690 runs cover every state.
+`results/open_pull_requests/` holds two runs of the dataset as shipped for each pull request in review: `-base` before it and `-head` after it. `sources.md` lists their commits. Each file is the `results/scenarios/main-base.json` that the scripts above write at that commit.
 
 `scripts/download_sources.sh` fetches ACF's two workbooks, checks their hashes and rebuilds `data/acf/`.
 
@@ -101,7 +94,7 @@ In `results/open_pull_requests/`, names ending in `-base` hold the run before th
 The [State totals workflow](.github/workflows/state-totals.yml) runs the scenarios and the other comparisons above on GitHub's runners, except the pull requests in review. It takes the full SHA of a PolicyEngine US commit and reads the ACF tables in `data/acf/`. A run took about six minutes on December 28, 2026.
 
 ```bash
-gh workflow run state-totals.yml -f commit=72aca2c86c4cbddc47d2546367c07059777b67b8
+gh workflow run state-totals.yml -f commit=9ef86e9dd8bf27e43fa2d5823c973d4a02496f8b
 ```
 
 The run saves its files as the `results` artifact, laid out like `results/`. `scripts/collect_results.py` stops the run if a file is missing or comes from another commit. Replace the committed files with them, giving the run's ID:

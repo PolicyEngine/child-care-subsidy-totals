@@ -1,6 +1,6 @@
 {
  "year": 2026,
- "commit": "72aca2c86c4cbddc47d2546367c07059777b67b8",
+ "commit": "9ef86e9dd8bf27e43fa2d5823c973d4a02496f8b",
  "rows": [
   {
    "state": "AK",
@@ -51,8 +51,8 @@
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
    "low_charge_without_teen_charge": 2874.0,
-   "low_charge_with_teen_charge": 10458.0,
-   "low_charge_difference": 7584.0
+   "low_charge_with_teen_charge": 2874.0,
+   "low_charge_difference": 0.0
   },
   {
    "state": "CA",
@@ -83,15 +83,15 @@
   {
    "state": "CT",
    "variable": "ct_child_care_subsidies",
-   "full_time_without_teen_charge": 17368.0,
-   "full_time_with_teen_charge": 17368.0,
+   "full_time_without_teen_charge": 17234.4,
+   "full_time_with_teen_charge": 17234.4,
    "full_time_difference": 0.0,
-   "no_schedule_without_teen_charge": 5876.0,
-   "no_schedule_with_teen_charge": 5876.0,
+   "no_schedule_without_teen_charge": 5830.8,
+   "no_schedule_with_teen_charge": 5830.8,
    "no_schedule_difference": 0.0,
    "low_charge_without_teen_charge": 3000.0,
-   "low_charge_with_teen_charge": 15000.0,
-   "low_charge_difference": 12000.0
+   "low_charge_with_teen_charge": 3000.0,
+   "low_charge_difference": 0.0
   },
   {
    "state": "DC",
@@ -109,15 +109,15 @@
   {
    "state": "DE",
    "variable": "de_child_care_subsidies",
-   "full_time_without_teen_charge": 13260.0,
-   "full_time_with_teen_charge": 13260.0,
+   "full_time_without_teen_charge": 13591.5,
+   "full_time_with_teen_charge": 13591.5,
    "full_time_difference": 0.0,
-   "no_schedule_without_teen_charge": 13260.0,
-   "no_schedule_with_teen_charge": 13260.0,
+   "no_schedule_without_teen_charge": 13591.5,
+   "no_schedule_with_teen_charge": 13591.5,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 3000.0,
-   "low_charge_with_teen_charge": 13260.0,
-   "low_charge_difference": 10260.0
+   "low_charge_without_teen_charge": 13591.5,
+   "low_charge_with_teen_charge": 13591.5,
+   "low_charge_difference": 0.0
   },
   {
    "state": "FL",
@@ -128,9 +128,9 @@
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 3000.0,
+   "low_charge_without_teen_charge": 7043.4,
    "low_charge_with_teen_charge": 7043.4,
-   "low_charge_difference": 4043.4
+   "low_charge_difference": 0.0
   },
   {
    "state": "GA",
@@ -181,8 +181,8 @@
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
    "low_charge_without_teen_charge": 2760.0,
-   "low_charge_with_teen_charge": 12828.0,
-   "low_charge_difference": 10068.0
+   "low_charge_with_teen_charge": 2760.0,
+   "low_charge_difference": 0.0
   },
   {
    "state": "IL",
@@ -304,14 +304,14 @@
   {
    "state": "MN",
    "variable": "mn_child_care_subsidies",
-   "full_time_without_teen_charge": 10868.0,
-   "full_time_with_teen_charge": 10868.0,
+   "full_time_without_teen_charge": 10881.0,
+   "full_time_with_teen_charge": 10881.0,
    "full_time_difference": 0.0,
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 2948.0,
-   "low_charge_with_teen_charge": 10868.0,
+   "low_charge_without_teen_charge": 2961.0,
+   "low_charge_with_teen_charge": 10881.0,
    "low_charge_difference": 7920.0
   },
   {
@@ -356,15 +356,15 @@
   {
    "state": "NC",
    "variable": "nc_child_care_subsidies",
-   "full_time_without_teen_charge": 8124.0,
-   "full_time_with_teen_charge": 8124.0,
+   "full_time_without_teen_charge": 8132.0,
+   "full_time_with_teen_charge": 8132.0,
    "full_time_difference": 0.0,
-   "no_schedule_without_teen_charge": 8124.0,
-   "no_schedule_with_teen_charge": 8124.0,
+   "no_schedule_without_teen_charge": 8132.0,
+   "no_schedule_with_teen_charge": 8132.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 996.0,
-   "low_charge_with_teen_charge": 8124.0,
-   "low_charge_difference": 7128.0
+   "low_charge_without_teen_charge": 1004.0,
+   "low_charge_with_teen_charge": 1004.0,
+   "low_charge_difference": 0.0
   },
   {
    "state": "ND",
@@ -376,8 +376,8 @@
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
    "low_charge_without_teen_charge": 3000.0,
-   "low_charge_with_teen_charge": 11280.0,
-   "low_charge_difference": 8280.0
+   "low_charge_with_teen_charge": 3000.0,
+   "low_charge_difference": 0.0
   },
   {
    "state": "NE",
@@ -408,8 +408,8 @@
   {
    "state": "NJ",
    "variable": "nj_child_care_subsidies",
-   "full_time_without_teen_charge": 15190.11,
-   "full_time_with_teen_charge": 15190.11,
+   "full_time_without_teen_charge": 15178.44,
+   "full_time_with_teen_charge": 15178.44,
    "full_time_difference": 0.0,
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
@@ -532,8 +532,8 @@
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
    "low_charge_without_teen_charge": 3000.0,
-   "low_charge_with_teen_charge": 6604.0,
-   "low_charge_difference": 3604.0
+   "low_charge_with_teen_charge": 3000.0,
+   "low_charge_difference": 0.0
   },
   {
    "state": "SD",
@@ -564,14 +564,14 @@
   {
    "state": "TX",
    "variable": "tx_child_care_subsidies",
-   "full_time_without_teen_charge": 6867.75,
-   "full_time_with_teen_charge": 6867.75,
+   "full_time_without_teen_charge": 6870.33,
+   "full_time_with_teen_charge": 6870.33,
    "full_time_difference": 0.0,
    "no_schedule_without_teen_charge": 0.0,
    "no_schedule_with_teen_charge": 0.0,
    "no_schedule_difference": 0.0,
-   "low_charge_without_teen_charge": 2320.35,
-   "low_charge_with_teen_charge": 2320.35,
+   "low_charge_without_teen_charge": 2322.93,
+   "low_charge_with_teen_charge": 2322.93,
    "low_charge_difference": 0.0
   },
   {
