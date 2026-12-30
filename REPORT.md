@@ -77,7 +77,7 @@ Delaware began to pay that way in July 2024, so ACF's fiscal year 2024 covers on
 
 ## Colorado's activity requirement
 
-Colorado requires parents to work, study or take part in another eligible activity ([8 CCR 1403-1](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31)). We are reviewing a pull request that adds that test to the model, [PolicyEngine/policyengine-us#10690](https://github.com/PolicyEngine/policyengine-us/pull/10690). We estimate that Colorado's subsidies fall from $203.7 million to $1,919 with the test. [`sources.md`](sources.md) lists the commits behind that comparison.
+Colorado requires parents to work, study or take part in another eligible activity ([8 CCR 1403-1](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31)). We are reviewing a pull request that adds that test to the model, [PolicyEngine/policyengine-us#10690](https://github.com/PolicyEngine/policyengine-us/pull/10690). We estimate that Colorado's subsidies fall from $203.7 million to $1,919 with the test. Three survey families carry almost all of Colorado's total, and each has two parents, one of whom reports no job, studies or disability. [`sources.md`](sources.md) lists the commits behind that comparison.
 
 ## What the dataset can't show
 
