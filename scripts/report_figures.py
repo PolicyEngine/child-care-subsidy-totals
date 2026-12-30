@@ -12,10 +12,11 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORDS = {1: "Only Georgia", 3: "Three", 6: "Six", 16: "Sixteen", 28: "Twenty-eight"}
+WORDS = {1: "Only Georgia", 3: "Three", 6: "Six", 17: "Seventeen", 27: "Twenty-seven"}
 # Each state's own total for its program, from the documents REPORT.md links:
 # spending in state fiscal year 2024, or for Colorado, the 2023-24 appropriation.
 STATE_TOTALS = {"CT": 217_600_000, "CO": 162_100_000, "VT": 93_931_463}
+DE_GENERAL_FUND = 65_888_700  # Child care line, state fiscal year 2024
 CT_FAMILIES = 15_575  # Connecticut's monthly average, state fiscal year 2024
 GROUPS = {
     "Pays from the file": "pays from the file",
@@ -44,6 +45,11 @@ def billion(value, digits=2):
 
 def million(value):
     return f"${value / 1e6:,.1f} million"
+
+
+def own_total(state):
+    """A state's own total in $ million, or a dash for Delaware, which lacks one."""
+    return f"{STATE_TOTALS[state] / 1e6:,.1f}" if state in STATE_TOTALS else "—"
 
 
 def figures():
@@ -152,10 +158,10 @@ def figures():
         (s for s in states if shipped[s]["subsidy"] > direct[s]),
         key=lambda s: -shipped[s]["subsidy"],
     )
-    assert set(above) == {"CT", "CO", "VT"}
+    assert set(above) == {"CT", "CO", "DE", "VT"}
     out["states above ACF"] = [
         f"| {name[s]} | {shipped[s]['subsidy'] / 1e6:,.1f} | {direct[s] / 1e6:,.1f} "
-        f"| {STATE_TOTALS[s] / 1e6:,.1f} | {shipped[s]['units_paid']:,.0f} | {served[s]:,} |"
+        f"| {own_total(s)} | {shipped[s]['units_paid']:,.0f} | {served[s]:,} |"
         for s in above
     ] + [
         f"{name[s]} by {100 * (shipped[s]['subsidy'] / direct[s] - 1):.0f}%"
@@ -174,29 +180,19 @@ def figures():
         f"{paid(shipped, file_paid, 'units_paid'):,.0f}",
         f"{add(served, file_paid):,.0f}",
     ]
-    out["Vermont above its bills"] = [
-        million(shipped["VT"]["subsidy_above_bill"]),
-        million(shipped["VT"]["household_counted"]),
+    out["payments above bills"] = [
+        f"{million(shipped[s]['subsidy_above_bill'])} of {name[s]}'s total"
+        for s in ("DE", "VT")
     ]
+    out["Delaware's General Fund"] = [million(DE_GENERAL_FUND)]
     out["largest records"] = [
         f"{100 * shipped[s]['top1_share']:.0f}% of {name[s]}'s"
-        for s in ("CO", "VT", "CT")
+        for s in ("CO", "DE", "VT", "CT")
     ]
     age = read_json("results/bill_split_by_age.json")
     out["bill split by age"] = [
         f"${age['assigned_by_age']['13-17'] / 1e9:,.1f} billion",
         f"${age['reported_spending_units_with_child'] / 1e9:,.1f} billion",
-    ]
-    before, after = (
-        read_json(f"results/open_pull_requests/10691-{side}.json")["rows"]["NC"]
-        for side in ("base", "head")
-    )
-    out["North Carolina's need test"] = [
-        f"from {million(before['subsidy'])} to {million(after['subsidy'])}",
-        f"only {('no', 'one', 'two', 'three', 'four', 'five')[before['records_paid']]} "
-        "North Carolina records",
-        f"{100 * before['top1_share']:.0f}% of the state's total",
-        f"shows {million(shipped['NC']['subsidy'])}",
     ]
     before, after = (
         read_json(f"results/open_pull_requests/10690-{side}.json")["rows"]["CO"]
@@ -213,8 +209,8 @@ def figures():
     assert "DC" in moved
     out["teenager's charge"] = [
         f"In at least {len(moved) - 1} states and DC",
-        f"gets ${sweep['CT']['low_charge_without_teen_charge']:,.0f}.",
-        f"rises to ${sweep['CT']['low_charge_with_teen_charge']:,.0f}",
+        f"gets ${sweep['NY']['low_charge_without_teen_charge']:,.0f}.",
+        f"rises to ${sweep['NY']['low_charge_with_teen_charge']:,.0f}",
     ]
     return out
 
