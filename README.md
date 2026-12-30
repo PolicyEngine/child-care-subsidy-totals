@@ -23,7 +23,9 @@ We compare PolicyEngine US's 2026 state child care subsidy totals with what each
 
 ## Set up
 
-Each result file names the PolicyEngine US commit that produced it. Check out that commit and install its locked dependencies, then point `PYTHONPATH` at the checkout:
+Each JSON file that a model run writes names its PolicyEngine US commit, and so does `results/vermont/two_child_cases.txt`. `scripts/classify_states.py` builds the two `state_mechanisms` files from `results/scenarios/`, and only the Markdown one names the commit, in short form. Colorado's parsed rates come from the state's documents, not from the model.
+
+Every run uses the commit below, except those in `results/open_pull_requests/`. Check it out and install its locked dependencies, then point `PYTHONPATH` at the checkout:
 
 ```bash
 git clone https://github.com/PolicyEngine/policyengine-us ../policyengine-us

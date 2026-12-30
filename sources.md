@@ -51,14 +51,19 @@ Where we list a SHA-256 hash, it identifies the copy we read. `scripts/download_
   - File: https://outside.vermont.gov/dept/DCF/Shared%20Documents/CDD/CCFAP/CCFAP-Understanding-Payments.pdf#page=1
   - Retrieved November 4, 2026
   - SHA-256: `deffc72afe0f5cba1567504b231e0f5c4eeb02e5d155b526924db7197773dded`
-- **Delaware CCDF Plan, federal fiscal years 2025 to 2027**, section 4.3.3, on paying the state rate whatever a provider charges.
+- **Delaware CCDF Plan, federal fiscal years 2025 to 2027**, section 4.3.4(c) and (e), on paying the state rate whatever a provider charges.
   - File: https://mychildde.org/wp-content/uploads/4.15.26-ACF-118-CCDF-FFY-2025-2027-For-Delaware.pdf#page=59
   - Retrieved December 30, 2026
   - SHA-256: `a577901f73edd147cba316e178902ade1a7ee96c4954b4370cabf11bd3488485`
+- **Delaware Division of Social Services, "Purchase of Care Billing Guidance for June 2024"**, on paying every provider the state rate from July 1, 2024: https://mychildde.org/purchase-of-care-billing-guidance-for-june-2024/
 - **Ohio Department of Children and Youth, Procedure Letter 36**, October 29, 2025, on the Child Care Choice Voucher Program.
   - File: https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf
   - Retrieved December 30, 2026
   - SHA-256: `c4726615ce79f5687a2f42da1b865a8eb520f4be97724329722ace5151afc55f`
+- **Ohio Legislative Service Commission, final analysis of House Bill 96 (136th General Assembly)**, section 423.190, on the voucher's payment rates from November 1, 2026.
+  - File: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-kid-bill-analysis-as-enacted-136th-general-assembly.pdf#page=10
+  - Retrieved December 30, 2026
+  - SHA-256: `8fae3b08e8657e38ef4a4428574454306d2d4246a7ad8d04fe452682e35b00d6`
 - **Colorado, 8 CCR 1403-1, section 3.111**, the Child Care Assistance Program's activity requirement: https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=31
 - **Colorado, 8 CCR 1403-1, sections [3.125(FFF)](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=101), [3.128(T)](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=116) and [3.130](https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12658&fileName=8%20CCR%201403-1#page=118)**, what a county pays a provider, what a provider may charge a family, and the county reimbursement rates and care units
 - **Georgia Childcare and Parent Services, policy 7, "Priority Groups"**: https://caps.decal.ga.gov/assets/downloads/CAPS/07-CAPS_Policy-Priority%20Groups.pdf

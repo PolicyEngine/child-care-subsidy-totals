@@ -12,12 +12,13 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORDS = {1: "Only Georgia", 3: "Three", 6: "Six", 17: "Seventeen", 27: "Twenty-seven"}
+WORDS = {2: "two", 3: "Three", 6: "Six", 17: "Seventeen", 27: "Twenty-seven"}
 # Each state's own total for its program, from the documents REPORT.md links:
 # spending in state fiscal year 2024, or for Colorado, the 2023-24 appropriation.
 STATE_TOTALS = {"CT": 217_600_000, "CO": 162_100_000, "VT": 93_931_463}
 DE_GENERAL_FUND = 65_888_700  # Child care line, state fiscal year 2024
-CT_FAMILIES = 15_575  # Connecticut's monthly average, state fiscal year 2024
+CT_FAMILIES = 22_247  # Families Connecticut served in state fiscal year 2024
+CT_MONTHLY_FAMILIES = 15_575  # Its average in a month of that year
 GROUPS = {
     "Pays from the file": "pays from the file",
     "Needs a care schedule": "needs a care schedule",
@@ -118,6 +119,10 @@ def figures():
     ]
     file_paid = members["Pays from the file"]
     capped = members["Bills below family fees"]
+    scheduled = members["Needs a care schedule"]
+    assert members["Takes only priority groups"] == ["GA"]
+    assert all(shipped[s]["subsidy"] == 0 for s in scheduled)
+    assert all(schedule[s]["subsidy"] >= 1e6 for s in scheduled)
     unpaid = {}
     for path in sorted((ROOT / "results/unpaid_eligible_bills").glob("*.json")):
         unpaid |= json.loads(path.read_text())["states"]
@@ -135,9 +140,12 @@ def figures():
     }
     georgia = read_json("results/ga_priority_groups.json")["months"]["2026-03"]
     out["groups in words"] = [
-        *(f"{WORDS[len(g)]} " for label, g in members.items() if label != "All"),
-        billion(paid(schedule, members["Needs a care schedule"])),
-        f"${paid(shipped, capped):,.0f} in all",
+        f"{WORDS[len(file_paid)]} programs pay from the dataset as shipped",
+        f"{len(scheduled)} of the {len(states)} programs pay nothing",
+        f"{WORDS[len(scheduled)]} need a care schedule, and with one they pay "
+        + billion(paid(schedule, scheduled)),
+        f"{WORDS[len(capped)]} pay ${paid(shipped, capped):,.0f} in all",
+        "Only Georgia pays almost nothing in every run",
         f"{unpaid_units:,.0f} of the {qualify:,.0f}",
         f"${per_unit['bill']:,.0f} a year",
         f"${per_unit['fee']:,.0f}",
@@ -145,14 +153,25 @@ def figures():
     ]
     out["Georgia"] = [
         f"{georgia['units_meeting_other_tests']:,.0f}",
+        f"only {WORDS[georgia['records_also_in_priority_group']]} survey records",
         f"${shipped['GA']['subsidy']:,.0f}",
     ]
     out["Connecticut"] = [
-        million(schedule["CT"]["subsidy"]),
-        billion(large["CT"]["subsidy"]),
-        f"${shipped['CT']['subsidy'] / shipped['CT']['units_paid']:,.0f}",
-        f"${STATE_TOTALS['CT'] / CT_FAMILIES:,.0f} a family",
-        f"{CT_FAMILIES:,} families a month",
+        f"Connecticut pays {million(schedule['CT']['subsidy'])} on reported bills",
+        f"{billion(large['CT']['subsidy'])} on the $1 million bills",
+        (
+            "In Connecticut, where the state reports a count for the year, we estimate "
+            f"{shipped['CT']['units_paid']:,.0f} paid units against its {CT_FAMILIES:,}"
+        ),
+        (
+            f"${shipped['CT']['subsidy'] / shipped['CT']['units_paid']:,.0f} a unit "
+            f"against the state's ${STATE_TOTALS['CT'] / CT_FAMILIES:,.0f} a family"
+        ),
+        (
+            f"Connecticut spent {million(STATE_TOTALS['CT'])} on subsidies for "
+            f"{CT_FAMILIES:,} families in state fiscal year 2024, "
+            f"with an average of {CT_MONTHLY_FAMILIES:,} in a month"
+        ),
     ]
     above = sorted(
         (s for s in states if shipped[s]["subsidy"] > direct[s]),
@@ -170,19 +189,27 @@ def figures():
     every = [
         s
         for s in file_paid
-        if round(
-            100 * shipped[s]["units_paid"] / shipped[s]["units_eligible_jan_with_bill"]
+        if math.isclose(
+            shipped[s]["units_paid"],
+            shipped[s]["units_eligible_jan_with_bill"],
+            rel_tol=0.001,
         )
-        == 100
     ]
+    assert "CT" in every
     out["take-up"] = [
-        f"{len(every)} of the {len(file_paid)}",
-        f"{paid(shipped, file_paid, 'units_paid'):,.0f}",
+        f"In {len(every)} of the {len(file_paid)} programs",
+        "including Connecticut's",
+        "within 0.1% of the number that qualify in January",
+        f"Across the {len(file_paid)}, we estimate {paid(shipped, file_paid, 'units_paid'):,.0f}",
         f"{add(served, file_paid):,.0f}",
     ]
     out["payments above bills"] = [
         f"{million(shipped[s]['subsidy_above_bill'])} of {name[s]}'s total"
         for s in ("DE", "VT")
+    ]
+    out["state totals in words"] = [
+        f"Colorado appropriated {million(STATE_TOTALS['CO'])} for 2023-24",
+        f"It spent {million(STATE_TOTALS['VT'])} in state fiscal year 2024",
     ]
     out["Delaware's General Fund"] = [million(DE_GENERAL_FUND)]
     out["largest records"] = [
@@ -198,19 +225,27 @@ def figures():
         read_json(f"results/open_pull_requests/10690-{side}.json")["rows"]["CO"]
         for side in ("base", "head")
     )
+    assert before["top1_share"] < 0.999 < before["top3_share"]
     out["Colorado's activity test"] = [
-        f"from {million(before['subsidy'])} to ${after['subsidy']:,.0f}"
+        f"Colorado's subsidies fall from {million(before['subsidy'])} to ${after['subsidy']:,.0f}",
+        f"{WORDS[3]} survey families carry almost all of Colorado's total",
     ]
     sweep = {
         row["state"]: row for row in read_json("results/teen_share_sweep.json")["rows"]
     }
     assert len(sweep) == 51
     moved = [s for s, row in sweep.items() if row["low_charge_difference"] > 1]
-    assert "DC" in moved
+    assert {"DC", "NY"} <= set(moved)
     out["teenager's charge"] = [
         f"In at least {len(moved) - 1} states and DC",
-        f"gets ${sweep['NY']['low_charge_without_teen_charge']:,.0f}.",
-        f"rises to ${sweep['NY']['low_charge_with_teen_charge']:,.0f}",
+        (
+            "a New York parent who earns $20,000 and pays $3,000 for a 3-year-old's "
+            f"full-time care gets ${sweep['NY']['low_charge_without_teen_charge']:,.0f}."
+        ),
+        (
+            "pays $12,000 for a 15-year-old, the subsidy rises to "
+            f"${sweep['NY']['low_charge_with_teen_charge']:,.0f}"
+        ),
     ]
     return out
 

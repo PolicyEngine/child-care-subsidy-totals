@@ -34,7 +34,7 @@ Seventeen programs pay from the dataset as shipped. Twenty-seven need a care sch
 
 The model's inputs for hours and days of care default to zero, and the dataset leaves them out. Microcosm builds the dataset, and we have drafted code for it that imputes days and hours of care for children aged 0 to 12 from the 2024 National Survey of Early Care and Education ([PolicyEngine/microcosm#916](https://github.com/PolicyEngine/microcosm/pull/916)).
 
-Ohio's main program needs a schedule too. Ohio also pays a flat monthly voucher for families whose incomes exceed that program's limit, up to 200% of the federal poverty level ([Procedure Letter 36](https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf#page=2)). The voucher needs no schedule, so we count Ohio among the programs that pay from the dataset as shipped.
+Ohio's main program needs a schedule too. Ohio also pays a flat monthly voucher for families whose incomes exceed that program's limit, up to 200% of the federal poverty level ([Procedure Letter 36](https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf#page=2)). The voucher needs no schedule through October 2026, so we count Ohio among the programs that pay from the dataset as shipped. State law requires Ohio to pay the voucher at its main program's rates by November 1, 2026 ([Legislative Service Commission analysis of House Bill 96](https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-kid-bill-analysis-as-enacted-136th-general-assembly.pdf#page=10)). Those rates depend on hours of care, so the model pays no voucher on the dataset as shipped in November and December.
 
 ### Reported bills
 
@@ -56,22 +56,22 @@ Georgia takes new applicants only from priority groups, such as families with ve
 
 Our estimate exceeds ACF's direct services in Connecticut by 85%, in Vermont by 48%, in Delaware by 31% and in Colorado by 21%. No other state's does. ACF counts only the spending and families that CCDF funds, so we also compare each state's own total where we found one.
 
-| State | Our estimate ($M) | ACF direct services ($M) | State's own total ($M) | Units the model pays | Families CCDF funds in an average month |
+| State | Our estimate ($M) | ACF direct services ($M) | State's own total ($M) | Units the model pays in 2026 | Families CCDF funds in an average month |
 |---|---:|---:|---:|---:|---:|
 | Connecticut | 402.1 | 217.8 | 217.6 | 80,759 | 10,600 |
 | Colorado | 203.7 | 167.7 | 162.1 | 18,806 | 11,600 |
 | Delaware | 120.5 | 92.3 | — | 13,241 | 3,800 |
 | Vermont | 45.9 | 31.1 | 93.9 | 5,124 | 2,200 |
 
-The totals from Connecticut and Colorado come close to ACF's. Connecticut spent $217.6 million on subsidies for an average of 15,575 families a month in state fiscal year 2024 ([Office of Early Childhood](https://www.ctoec.org/forms-documents/oec-at-a-glance-2024.pdf#page=2)), and Colorado appropriated $162.1 million for 2023-24 ([Joint Budget Committee staff](https://content.leg.colorado.gov/sites/default/files/fy2024-25_earbrf.pdf#page=10)).
+The totals from Connecticut and Colorado come close to ACF's. Connecticut spent $217.6 million on subsidies for 22,247 families in state fiscal year 2024, with an average of 15,575 in a month ([Office of Early Childhood](https://www.ctoec.org/forms-documents/oec-at-a-glance-2024.pdf#page=2)), and Colorado appropriated $162.1 million for 2023-24 ([Joint Budget Committee staff](https://content.leg.colorado.gov/sites/default/files/fy2024-25_earbrf.pdf#page=10)).
 
 Vermont pays for most of its program with other money. It spent $93.9 million in state fiscal year 2024 and $141.6 million in 2025 ([Department for Children and Families, slide 5](https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Ways%20and%20Means/PreK/W~Janet%20McLaughlin~Use%20of%20Child%20Care%20Special%20Fund~2-5-2026.pdf#page=5)), so our estimate falls short of the full program.
 
-In the model, a state never runs out of money. States can put eligible families on a waiting list when their CCDF funds run short ([GAO-19-222R](https://www.gao.gov/products/gao-19-222r)). In 11 of the 17 programs that pay on the dataset as shipped, including Connecticut's, the model pays every unit that qualifies in January and reports a bill. Across the 17, we estimate 357,826 paid units in 2026, while CCDF funded an average of 212,400 families a month. The model also pays each family less. We estimate an average of $4,979 a unit in Connecticut, where the state's own figures come to $13,971 a family.
+In the model, a state never runs out of money. States can put eligible families on a waiting list when their CCDF funds run short ([GAO-19-222R](https://www.gao.gov/products/gao-19-222r)). In 11 of the 17 programs that pay on the dataset as shipped, including Connecticut's, the number of units that the model pays during 2026 comes within 0.1% of the number that qualify in January and report a bill. Across the 17, we estimate 357,826 paid units in 2026, while CCDF funded an average of 212,400 families a month. Part of that gap comes from comparing a year's count with a monthly average. In Connecticut, where the state reports a count for the year, we estimate 80,759 paid units against its 22,247 families. The model also pays each family less there, an average of $4,979 a unit against the state's $9,781 a family.
 
 Our estimates for these states rest on few survey records. The largest single record accounts for 75% of Colorado's total, 62% of Delaware's, 53% of Vermont's and 42% of Connecticut's.
 
-Vermont and Delaware pay providers the state's rate whatever they charge ([Understanding Payments, question 3](https://outside.vermont.gov/dept/DCF/Shared%20Documents/CDD/CCFAP/CCFAP-Understanding-Payments.pdf#page=1); [Delaware's CCDF plan, section 4.3.3](https://mychildde.org/wp-content/uploads/4.15.26-ACF-118-CCDF-FFY-2025-2027-For-Delaware.pdf#page=59)). The model leaves the part of a payment above the family's bill out of household resources. That part comes to $84.7 million of Delaware's total and $16.2 million of Vermont's total.
+Vermont and Delaware pay providers the state's rate whatever they charge ([Understanding Payments, question 3](https://outside.vermont.gov/dept/DCF/Shared%20Documents/CDD/CCFAP/CCFAP-Understanding-Payments.pdf#page=1); [Delaware's CCDF plan, section 4.3.4](https://mychildde.org/wp-content/uploads/4.15.26-ACF-118-CCDF-FFY-2025-2027-For-Delaware.pdf#page=59)). The model leaves the part of a payment above the family's bill out of household resources. That part comes to $84.7 million of Delaware's total and $16.2 million of Vermont's total.
 
 Delaware began to pay that way in July 2024, so ACF's fiscal year 2024 covers only the first three months. The state's budget lists $65.9 million of General Fund spending on child care in state fiscal year 2024 ([Governor's recommended budget for 2026, page 49](https://budget.delaware.gov/budget/fy2026/documents/operating/dhss.pdf#page=49)) and has no line for the federal money that goes to child care, so we show no state total.
 
