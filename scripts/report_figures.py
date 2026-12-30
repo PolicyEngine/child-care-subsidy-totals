@@ -199,7 +199,7 @@ def figures():
         for side in ("base", "head")
     )
     out["Colorado's activity test"] = [
-        f"from {million(before['subsidy'])} to {million(after['subsidy'])}"
+        f"from {million(before['subsidy'])} to ${after['subsidy']:,.0f}"
     ]
     sweep = {
         row["state"]: row for row in read_json("results/teen_share_sweep.json")["rows"]
