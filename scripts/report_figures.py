@@ -121,8 +121,8 @@ def figures():
     capped = members["Bills below family fees"]
     scheduled = members["Needs a care schedule"]
     assert members["Takes only priority groups"] == ["GA"]
-    assert all(shipped[s]["subsidy"] == 0 for s in scheduled)
-    assert all(schedule[s]["subsidy"] >= 1e6 for s in scheduled)
+    zero = [s for s in states if shipped[s]["subsidy"] == 0]
+    assert scheduled == [s for s in zero if schedule[s]["subsidy"] >= 1e6]
     unpaid = {}
     for path in sorted((ROOT / "results/unpaid_eligible_bills").glob("*.json")):
         unpaid |= json.loads(path.read_text())["states"]
@@ -141,7 +141,10 @@ def figures():
     georgia = read_json("results/ga_priority_groups.json")["months"]["2026-03"]
     out["groups in words"] = [
         f"{WORDS[len(file_paid)]} programs pay from the dataset as shipped",
-        f"{len(scheduled)} of the {len(states)} programs pay nothing",
+        (
+            f"{len(zero)} of the {len(states)} programs pay nothing. With them, "
+            f"{len(scheduled)} of the {len(zero)} each pay at least $1 million"
+        ),
         f"{WORDS[len(scheduled)]} need a care schedule, and with one they pay "
         + billion(paid(schedule, scheduled)),
         f"{WORDS[len(capped)]} pay ${paid(shipped, capped):,.0f} in all",
@@ -225,6 +228,7 @@ def figures():
         read_json(f"results/open_pull_requests/10690-{side}.json")["rows"]["CO"]
         for side in ("base", "head")
     )
+    assert before["records_paid"] >= 3
     assert before["top1_share"] < 0.999 < before["top3_share"]
     out["Colorado's activity test"] = [
         f"Colorado's subsidies fall from {million(before['subsidy'])} to ${after['subsidy']:,.0f}",

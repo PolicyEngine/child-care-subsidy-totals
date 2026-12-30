@@ -60,7 +60,7 @@ Where we list a SHA-256 hash, it identifies the copy we read. `scripts/download_
   - File: https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf
   - Retrieved December 30, 2026
   - SHA-256: `c4726615ce79f5687a2f42da1b865a8eb520f4be97724329722ace5151afc55f`
-- **Ohio Legislative Service Commission, final analysis of House Bill 96 (136th General Assembly)**, section 423.190, on the voucher's payment rates from November 1, 2026.
+- **Ohio Legislative Service Commission, final analysis of House Bill 96 (136th General Assembly)**, section 423.190, on paying the voucher at the main program's rates, without the Step Up to Quality bonus, by November 1, 2026.
   - File: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-kid-bill-analysis-as-enacted-136th-general-assembly.pdf#page=10
   - Retrieved December 30, 2026
   - SHA-256: `8fae3b08e8657e38ef4a4428574454306d2d4246a7ad8d04fe452682e35b00d6`

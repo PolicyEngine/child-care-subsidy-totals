@@ -4,7 +4,7 @@ We estimate $1.78 billion of state child care subsidies in 2026, using PolicyEng
 
 Three features of the dataset account for much of the shortfall:
 
-- Populace US 2024 records no hours or days of care. Without them, 27 of the 51 programs pay nothing, and with them each pays at least $1 million.
+- Populace US 2024 records no hours or days of care. Without them, 30 of the 51 programs pay nothing. With them, 27 of the 30 each pay at least $1 million.
 - It records what families say they paid for care. The subsidy formulas read that amount as the provider's full charge, and most programs pay no more than the charge.
 - It marks no Georgia family as already enrolled, and Georgia takes new applicants only from priority groups.
 
@@ -34,7 +34,7 @@ Seventeen programs pay from the dataset as shipped. Twenty-seven need a care sch
 
 The model's inputs for hours and days of care default to zero, and the dataset leaves them out. Microcosm builds the dataset, and we have drafted code for it that imputes days and hours of care for children aged 0 to 12 from the 2024 National Survey of Early Care and Education ([PolicyEngine/microcosm#916](https://github.com/PolicyEngine/microcosm/pull/916)).
 
-Ohio's main program needs a schedule too. Ohio also pays a flat monthly voucher for families whose incomes exceed that program's limit, up to 200% of the federal poverty level ([Procedure Letter 36](https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf#page=2)). The voucher needs no schedule through October 2026, so we count Ohio among the programs that pay from the dataset as shipped. State law requires Ohio to pay the voucher at its main program's rates by November 1, 2026 ([Legislative Service Commission analysis of House Bill 96](https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-kid-bill-analysis-as-enacted-136th-general-assembly.pdf#page=10)). Those rates depend on hours of care, so the model pays no voucher on the dataset as shipped in November and December.
+Ohio's main program needs a schedule too. Ohio also pays a flat monthly voucher for families whose incomes exceed that program's limit, up to 200% of the federal poverty level ([Procedure Letter 36](https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf#page=2)). The voucher needs no schedule through October 2026, so we count Ohio among the programs that pay from the dataset as shipped. State law gives Ohio until November 1, 2026 to pay the voucher at its main program's rates, without that program's Step Up to Quality bonus ([Legislative Service Commission analysis of House Bill 96](https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-kid-bill-analysis-as-enacted-136th-general-assembly.pdf#page=10)). The model switches on that date. Those rates depend on hours of care, so the model pays no voucher on the dataset as shipped in November and December.
 
 ### Reported bills
 
